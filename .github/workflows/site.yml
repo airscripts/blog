@@ -48,7 +48,7 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      # The theme is a submodule; the test libraries beside it are small.
+      # The theme is a submodule; the bats test submodules come along because checkout cannot pick one.
       - name: Checking Out The Repository
         uses: actions/checkout@v7
 
@@ -64,8 +64,24 @@ jobs:
           hugo-version: "0.147.2"
           extended: true
 
+      # The pages link their scripts by absolute address and the content security policy only
+      # trusts the serving origin, so a preview is built for its own pages.dev address.
       - name: Building The Site
-        run: hugo --gc --minify
+        env:
+          BRANCH: ${{ github.head_ref }}
+
+        run: |
+          set -euo pipefail
+
+          if [ -z "$BRANCH" ]; then
+            hugo --gc --minify
+            exit 0
+          fi
+
+          # Pages names a preview after the branch: lowercase, other characters as dashes, 28 at most.
+          alias=$(printf '%s' "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | cut -c1-28)
+
+          hugo --gc --minify --baseURL "https://${alias}.blog-50q.pages.dev/"
 
       # The deploy job holds the secrets, so it takes this build instead of running repository code.
       - name: Uploading The Site
