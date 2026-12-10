@@ -1,0 +1,125 @@
+name: site
+
+on:
+  workflow_dispatch:
+
+  push:
+    branches: [main]
+
+    paths:
+      - "archetypes/**"
+      - "assets/**"
+      - "content/**"
+      - "data/**"
+      - "i18n/**"
+      - "layouts/**"
+      - "static/**"
+      - "themes/**"
+      - "config.yaml"
+      - ".gitmodules"
+      - ".github/workflows/site.yml"
+
+  pull_request:
+    branches: [main]
+
+    paths:
+      - "archetypes/**"
+      - "assets/**"
+      - "content/**"
+      - "data/**"
+      - "i18n/**"
+      - "layouts/**"
+      - "static/**"
+      - "themes/**"
+      - "config.yaml"
+      - ".gitmodules"
+      - ".github/workflows/site.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      # The theme is a submodule; the test libraries beside it are small.
+      - name: Checking Out The Repository
+        uses: actions/checkout@v7
+
+        with:
+          submodules: true
+          persist-credentials: false
+
+      # The version Vercel built with, so the output stays identical across the move.
+      - name: Setting Up Hugo
+        uses: peaceiris/actions-hugo@v3
+
+        with:
+          hugo-version: "0.147.2"
+          extended: true
+
+      - name: Building The Site
+        run: hugo --gc --minify
+
+      # The deploy job holds the secrets, so it takes this build instead of running repository code.
+      - name: Uploading The Site
+        uses: actions/upload-artifact@v7
+
+        with:
+          name: site
+          path: public
+          retention-days: 7
+          if-no-files-found: error
+
+  # Forks get no secrets, so only branches of this repository publish.
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    # The deployment status on each commit needs write.
+    permissions:
+      contents: read
+      deployments: write
+
+    steps:
+      # The branch name lands on the Wrangler command line, so only plain ref characters pass.
+      - name: Checking The Branch Name
+        id: branch
+
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$BRANCH" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+            echo "unsupported branch name" >&2
+            exit 1
+          fi
+
+          echo "name=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: Downloading The Site
+        uses: actions/download-artifact@v8
+
+        with:
+          name: site
+          path: dist
+
+      # Deploys from main go live; any other branch gets its own preview address.
+      - name: Publishing To Cloudflare Pages
+        uses: cloudflare/wrangler-action@v4
+
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ github.token }}
+          command: pages deploy dist --project-name=blog --branch=${{ steps.branch.outputs.name }}
