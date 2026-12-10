@@ -1,4 +1,4 @@
-const CACHE_VERSION = "1.11.0";
+const CACHE_VERSION = "1.12.0";
 const SUPPORTED_METHODS = ["GET"];
 const NOT_FOUND_PAGE = "/404.html";
 const OFFLINE_PAGE = "/offline/index.html";
@@ -61,6 +61,30 @@ function getTTL(url) {
     : null;
 }
 
+// Cloudflare Pages redirects /404.html and /offline/index.html to shorter addresses, and a
+// browser refuses a redirected response as the answer to a navigation, so a plain copy is
+// stored under the original address.
+function cachePages(cache, urls) {
+  return Promise.all(
+    urls.map((url) => {
+      return fetch(url).then((response) => {
+        if (!response.ok) throw new Error("Could not cache " + url);
+        if (!response.redirected) return cache.put(url, response);
+
+        return cache.put(
+          url,
+
+          new Response(response.body, {
+            status: response.status,
+            headers: response.headers,
+            statusText: response.statusText,
+          })
+        );
+      });
+    })
+  );
+}
+
 function installServiceWorker() {
   return Promise.all([
     caches.open(CACHE_VERSIONS.assets).then((cache) => {
@@ -68,11 +92,11 @@ function installServiceWorker() {
     }),
 
     caches.open(CACHE_VERSIONS.offline).then((cache) => {
-      return cache.addAll(OFFLINE_CACHE_FILES);
+      return cachePages(cache, OFFLINE_CACHE_FILES);
     }),
 
     caches.open(CACHE_VERSIONS.notFound).then((cache) => {
-      return cache.addAll(NOT_FOUND_CACHE_FILES);
+      return cachePages(cache, NOT_FOUND_CACHE_FILES);
     }),
   ]).then(() => {
     return self.skipWaiting();
