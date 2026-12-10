@@ -64,27 +64,12 @@ jobs:
           hugo-version: "0.147.2"
           extended: true
 
-      # The pages link their scripts by absolute address and the content security policy only
-      # trusts the serving origin, so a preview is built for its own pages.dev address.
       - name: Building The Site
-        env:
-          BRANCH: ${{ github.head_ref }}
-
-        run: |
-          set -euo pipefail
-
-          if [ -z "$BRANCH" ]; then
-            hugo --gc --minify
-            exit 0
-          fi
-
-          # Pages names a preview after the branch: lowercase, other characters as dashes, 28 at most.
-          alias=$(printf '%s' "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | cut -c1-28)
-
-          hugo --gc --minify --baseURL "https://${alias}.blog-50q.pages.dev/"
+        run: hugo --gc --minify
 
       # The deploy job holds the secrets, so it takes this build instead of running repository code.
       - name: Uploading The Site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v7
 
         with:
@@ -93,10 +78,10 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-  # Forks get no secrets, so only branches of this repository publish.
+  # Only main is published; pull requests are checked but get no preview deployment.
   deploy:
     needs: build
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -106,23 +91,6 @@ jobs:
       deployments: write
 
     steps:
-      # The branch name lands on the Wrangler command line, so only plain ref characters pass.
-      - name: Checking The Branch Name
-        id: branch
-
-        env:
-          BRANCH: ${{ github.head_ref || github.ref_name }}
-
-        run: |
-          set -euo pipefail
-
-          if [[ ! "$BRANCH" =~ ^[A-Za-z0-9._/-]+$ ]]; then
-            echo "unsupported branch name" >&2
-            exit 1
-          fi
-
-          echo "name=$BRANCH" >> "$GITHUB_OUTPUT"
-
       - name: Downloading The Site
         uses: actions/download-artifact@v8
 
@@ -130,7 +98,6 @@ jobs:
           name: site
           path: dist
 
-      # Deploys from main go live; any other branch gets its own preview address.
       - name: Publishing To Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
 
@@ -138,4 +105,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           gitHubToken: ${{ github.token }}
-          command: pages deploy dist --project-name=blog --branch=${{ steps.branch.outputs.name }}
+          command: pages deploy dist --project-name=blog --branch=main
