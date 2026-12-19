@@ -4,15 +4,9 @@ on:
   push:
     tags: ["**"]
 
-  # A pull request that touches the image builds it without pushing, so a tag never finds a broken build.
+  # Every pull request builds the image without pushing: it copies the whole repository, so any change can break it.
   pull_request:
     branches: [main]
-
-    paths:
-      - ".docker/**"
-      - "scripts/**"
-      - "Makefile"
-      - ".github/workflows/image.yml"
 
 permissions:
   contents: read
