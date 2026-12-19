@@ -1,6 +1,5 @@
 SHELL = /bin/sh
 
-CI_IMAGE_NAME = airscript/ci:base
 TESTS_IMAGE_NAME = airscript/tests:base
 BLOG_IMAGE_NAME = airscript/blog:compose
 DIND_IMAGE_NAME = docker:28.2.2-dind-alpine3.21
@@ -61,25 +60,6 @@ build-tests:
 run-tests:
 	docker run --rm $(TESTS_IMAGE_NAME) && \
 	docker rmi $(TESTS_IMAGE_NAME)
-
-.PHONY: all-ci
-all-ci: build-ci run-ci
-
-.PHONY: clean-ci
-clean-ci:
-	docker rmi $(CI_IMAGE_NAME)
-
-.PHONY: build-ci
-build-ci:
-	mkdir -p tmp && \
-	cp -r  .circleci .docker scripts Makefile tmp && \
-	docker build -f .docker/dockerfiles/ci.Dockerfile -t $(CI_IMAGE_NAME) .; \
-	rm -rf tmp
-
-.PHONY: run-ci
-run-ci:
-	docker run --rm $(CI_IMAGE_NAME) && \
-	docker rmi $(CI_IMAGE_NAME)
 
 .PHONY: all-devcontainer
 all-devcontainer: build-devcontainer run-devcontainer
@@ -143,14 +123,6 @@ install-git:
 install-docker-cli:
 	bash ./scripts/install/docker-cli.sh
 
-.PHONY: install-circleci-cli
-install-circleci-cli:
-	bash ./scripts/install/circleci-cli.sh
-
-.PHONY: install-vercel-cli
-install-vercel-cli:
-	bash ./scripts/install/vercel-cli.sh
-
 .PHONY: install-python3
 install-python3:
 	bash ./scripts/install/python3.sh
@@ -162,21 +134,6 @@ install-gpp:
 .PHONY: install-devcontainer-cli
 install-devcontainer-cli:
 	bash ./scripts/install/devcontainer-cli.sh
-
-.PHONY: ci-verify
-ci-verify:
-	bash ./scripts/ci/verify.sh $(environment)
-
-.PHONY: ci-build
-ci-build:
-	bash ./scripts/ci/build.sh
-
-.PHONY: ci-deploy
-ci-deploy:
-	bash ./scripts/ci/deploy.sh $(org) $(project) $(token)
-
-.PHONY: ci-publish
-ci-publish: docker-login docker-build docker-push
 
 .PHONY: git-submodules
 git-submodules:

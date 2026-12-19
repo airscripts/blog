@@ -1,0 +1,60 @@
+name: tests
+
+on:
+  workflow_dispatch:
+
+  push:
+    branches: [main]
+
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "Makefile"
+      - ".github/workflows/tests.yml"
+
+  pull_request:
+    branches: [main]
+
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "Makefile"
+      - ".github/workflows/tests.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    # The scripts under test install packages with apk, as they do in the blog's images.
+    container: alpine:3.22
+
+    steps:
+      # Checkout needs git in the container to fetch the bats submodules.
+      - name: Installing Git
+        run: apk add --no-cache git
+
+      - name: Checking Out The Repository
+        uses: actions/checkout@v7
+
+        with:
+          submodules: true
+          persist-credentials: false
+
+      - name: Setting Up The Tools
+        run: |
+          sh scripts/update.sh
+          sh scripts/install/bash.sh
+          bash scripts/install/make.sh
+          make install-npm
+          make install-bats
+
+      - name: Running The Tests
+        run: make tests-base

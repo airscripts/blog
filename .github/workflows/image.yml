@@ -1,0 +1,39 @@
+name: image
+
+on:
+  push:
+    tags: ["*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      # The image build clones the theme itself, so the checkout needs no submodules.
+      - name: Checking Out The Repository
+        uses: actions/checkout@v7
+
+        with:
+          persist-credentials: false
+
+      # The token goes through stdin, so it never appears in the process list or the log.
+      - name: Logging In To Docker Hub
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+
+        run: printf '%s' "$DOCKERHUB_TOKEN" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
+
+      - name: Building The Image
+        run: make docker-build tag="$GITHUB_REF_NAME"
+
+      - name: Pushing The Image
+        run: make docker-push tag="$GITHUB_REF_NAME"
