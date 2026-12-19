@@ -19,9 +19,11 @@ I’ve always been curious about the world around me. *Videogames, sports, cinem
 
 Out of all my interests, **computer science** is what truly stuck. The idea of building things, *tools that actually improve people’s lives*, hooked me early. What started as curiosity became **passion**, and eventually my career.
 
-Today, I work as a **software engineer**, currently serving as **Head of Technology at Beelzebub**, where we build *AI-powered cybersecurity systems* to make the internet safer.
+Today, I work as a **software engineer**, currently serving as **Chief Technology Officer at [Beelzebub](https://beelzebub.ai)**, where I lead the technical direction of our security ecosystem while staying close to engineering. We build *AI-powered deception* and *autonomous security platforms* for cloud, web, IoT, and on-premise environments, with a strong focus on *real-world threat intelligence* and *security research*.
 
-Alongside that, I work as a **freelance engineer**, building *CLI tools*, *web applications*, and *scalable systems*, while also helping others with *interview prep*, *resume reviews*, and *technical guidance*.
+Alongside that, I work as a **freelance engineer**, building *CLI and TUI tools*, *web applications*, *infrastructure*, and *developer tooling*, while also helping others with *interview prep*, *resume reviews*, and *technical guidance*.
+
+I’m also deeply involved in **open source**, where my biggest project to date is [Krabb](https://github.com/krabblab/krabb), and I volunteer as a referent for [Plastic Free](https://www.plasticfreeonlus.it/).
 
 If you’re wondering why I started this blog, let’s get into it.
 
@@ -69,7 +71,7 @@ And now, as promised, here are the links:
 - [airscript.it][airscript-it] — your hub for all my social links and updates.  
 - [GitHub][github] — where you’ll find all my open source projects.
 
-[airscript-it]: https://airscript.it
+[airscript-it]: https://www.airscript.it
 [github]: https://github.com/airscripts
 [github-blog]: https://github.com/Airscripts/blog
 [progetto-happiness]: https://progettohappiness.com/il-progetto/
