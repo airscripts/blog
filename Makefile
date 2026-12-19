@@ -139,10 +139,6 @@ install-devcontainer-cli:
 git-submodules:
 	bash ./scripts/shared/git-submodules.sh $(environment)
 
-.PHONY: docker-login
-docker-login: 
-	bash ./scripts/docker/login.sh $(username) $(token)
-
 .PHONY: docker-build
 docker-build:
 	bash ./scripts/docker/build.sh $(tag)

@@ -10,6 +10,7 @@ on:
       - "scripts/**"
       - "tests/**"
       - "Makefile"
+      - ".gitmodules"
       - ".github/workflows/tests.yml"
 
   pull_request:
@@ -19,6 +20,7 @@ on:
       - "scripts/**"
       - "tests/**"
       - "Makefile"
+      - ".gitmodules"
       - ".github/workflows/tests.yml"
 
 permissions:
@@ -47,6 +49,11 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
+
+      # The workspace belongs to the runner's user while steps run as root, and the submodule
+      # test runs git there, which refuses a folder another user owns unless it is trusted.
+      - name: Trusting The Workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Setting Up The Tools
         run: |

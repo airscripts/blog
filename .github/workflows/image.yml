@@ -2,7 +2,7 @@ name: image
 
 on:
   push:
-    tags: ["*"]
+    tags: ["**"]
 
 permissions:
   contents: read
@@ -31,6 +31,13 @@ jobs:
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
 
         run: printf '%s' "$DOCKERHUB_TOKEN" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
+
+      # Make hands the tag to a shell unquoted, so only plain version-like names go through.
+      - name: Checking The Tag
+        run: |
+          case "$GITHUB_REF_NAME" in
+            *[!0-9A-Za-z._-]*) echo "Unsupported tag name: $GITHUB_REF_NAME" >&2; exit 1 ;;
+          esac
 
       - name: Building The Image
         run: make docker-build tag="$GITHUB_REF_NAME"
