@@ -3,6 +3,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) with some edits,
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+# 1.12.0
+
+## What's Changed
+* feat: add new blog posts
+* ci: deploy the blog to Cloudflare Pages from GitHub Actions
+* ci: run the tests and publish the Docker image from GitHub Actions, retiring CircleCI and Vercel
+* refactor: refresh the logo, the about section and older posts
+* perf: optimize images
+* deps: update the dependencies and the devcontainer base image
+* fix: small typo and build fixes
+
+**Full Changelog**: https://github.com/airscripts/blog/compare/1.11.0...1.12.0  
+&nbsp;
+
 # 1.11.0
 
 ## What's Changed
