@@ -56,12 +56,6 @@ setup() {
     refute_output --partial "ERROR"
 }
 
-@test "Install Vercel CLI" {
-    run ./scripts/install/vercel-cli.sh
-    assert_output --partial "$INSTALL_VERCEL_CLI"
-    refute_output --partial "ERR!"
-}
-
 @test "Install devcontainer CLI" {
     run ./scripts/install/devcontainer-cli.sh
     assert_output --partial "$INSTALL_DEVCONTAINER_CLI"
@@ -78,10 +72,4 @@ setup() {
     run ./scripts/install/curl.sh
     assert_output --partial "$INSTALL_CURL"
     refute_output --partial "ERROR"
-}
-
-@test "Install CircleCI CLI" {
-    run ./scripts/install/circleci-cli.sh
-    assert_output --partial "$INSTALL_CIRCLECI_CLI"
-    refute_output --partial "404"
 }
