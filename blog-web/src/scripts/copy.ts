@@ -1,14 +1,15 @@
-/** Each button with an address copies it, and says so for a moment. */
+/** Each button with an address copies it, and says for a moment whether that worked. */
 export function startCopying() {
   for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
     const name = button.getAttribute("aria-label") ?? "Copy";
     const words = button.querySelector("span");
 
     button.addEventListener("click", async () => {
-      await copyText(button.dataset.copy ?? location.href);
-      button.dataset.copied = "";
-      button.setAttribute("aria-label", "Copied");
-      if (words) words.textContent = "Copied";
+      const answer = (await copyText(button.dataset.copy ?? location.href)) ? "Copied" : "Failed";
+
+      button.dataset.copied = answer;
+      button.setAttribute("aria-label", answer);
+      if (words) words.textContent = answer;
 
       setTimeout(() => {
         delete button.dataset.copied;
@@ -19,18 +20,30 @@ export function startCopying() {
   }
 }
 
-/** Browsers offer the clipboard only over https, and older ones not at all. */
-export async function copyText(text: string) {
-  if (navigator.clipboard) return navigator.clipboard.writeText(text);
+/** Whether TEXT is in the clipboard now. Browsers may refuse, and offer the new way only over https. */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
 
+    return true;
+  } catch {
+    return copyOldWay(text);
+  }
+}
+
+function copyOldWay(text: string): boolean {
   const field = document.createElement("textarea");
-  const before = document.activeElement;
+  const before = document.activeElement as HTMLElement | null;
 
   field.value = text;
   field.style.position = "fixed";
   document.body.append(field);
   field.select();
-  document.execCommand("copy");
+
+  const isCopied = document.execCommand("copy");
+
   field.remove();
-  (before as HTMLElement | null)?.focus();
+  before?.focus();
+
+  return isCopied;
 }

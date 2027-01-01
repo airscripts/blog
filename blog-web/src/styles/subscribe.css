@@ -41,3 +41,15 @@
   grid-area: 1 / 2 / 3 / 3;
   justify-content: center;
 }
+
+/* With very large text the button goes below. */
+@media (max-width: 17em) {
+  .feeds li {
+    grid-template-columns: 1fr;
+  }
+
+  .feeds .button {
+    grid-area: 3 / 1;
+    margin-top: 1rem;
+  }
+}

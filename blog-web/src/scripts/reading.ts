@@ -1,6 +1,6 @@
 import { drawRaptor } from "../world/raptor";
 import { copyText, startCopying } from "./copy";
-import { currentTheme } from "./theme";
+import { currentTheme, onThemeChange } from "./theme";
 
 const SCALE = 0.24;
 
@@ -16,7 +16,7 @@ export function startReading() {
 }
 
 function followReader() {
-  const line = document.querySelector<HTMLElement>("#read");
+  const line = document.querySelector<HTMLElement>("#_read");
   const canvas = line?.querySelector("canvas");
   const context = canvas?.getContext("2d");
   const text = document.querySelector<HTMLElement>(".prose");
@@ -52,6 +52,7 @@ function followReader() {
   line.hidden = false;
   draw();
   addEventListener("scroll", ask, { passive: true });
+  onThemeChange(ask);
   addEventListener("resize", ask);
 }
 
@@ -91,8 +92,7 @@ function copyCode() {
     button.textContent = "Copy";
 
     button.addEventListener("click", async () => {
-      await copyText(code.textContent ?? "");
-      button.textContent = "Copied";
+      button.textContent = (await copyText(code.textContent ?? "")) ? "Copied" : "Failed";
       setTimeout(() => (button.textContent = "Copy"), 2000);
     });
 

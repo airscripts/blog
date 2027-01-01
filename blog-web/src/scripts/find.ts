@@ -34,14 +34,42 @@ export function startFind() {
     found.textContent = count === 1 ? "1 post" : `${count} posts`;
   };
 
-  // The addresses of old tags lead here with what to look for, such as #find=dark-souls.
-  const wanted = new URLSearchParams(location.hash.slice(1)).get("find");
+  const field = form.querySelector<HTMLInputElement>("[name=words]")!;
+  const kinds = [...form.querySelectorAll<HTMLInputElement>("[name=kind]")];
 
-  if (wanted) {
-    form.querySelector<HTMLInputElement>("[name=words]")!.value = wanted.replaceAll("-", " ");
+  // The addresses of old tags lead here with what to look for, such as #find=dark-souls. The same
+  // address brings back what one looked for, after a post was read.
+  const read = () => {
+    const wanted = new URLSearchParams(location.hash.slice(1));
+    const kind = kinds.find(({ value }) => value === wanted.get("kind")) ?? kinds[0]!;
+
+    field.value = (wanted.get("find") ?? "").replaceAll("-", " ");
+    kind.checked = true;
     show();
-  }
+  };
 
-  form.addEventListener("input", show);
+  const write = () => {
+    const data = new FormData(form);
+    const wanted = new URLSearchParams();
+
+    if (data.get("words")) wanted.set("find", String(data.get("words")));
+    if (data.get("kind") !== "all") wanted.set("kind", String(data.get("kind")));
+
+    const hash = wanted.size > 0 ? `#${wanted}` : "";
+
+    history.replaceState(history.state, "", `${location.pathname}${hash}`);
+  };
+
+  if (location.hash) read();
+
+  // Browsers fill a form again after the page has loaded, and only the address is right.
+  addEventListener("pageshow", read);
+  addEventListener("hashchange", read);
+
+  form.addEventListener("input", () => {
+    show();
+    write();
+  });
+
   form.addEventListener("submit", (event) => event.preventDefault());
 }

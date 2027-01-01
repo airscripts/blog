@@ -8,6 +8,9 @@ const HOME = "https://blog.airscript.it";
 
 const read = (path: string) => readFileSync(`dist/${path}`, "utf8");
 
+/** What PATH makes a browser do. Code in a text is an example only, and may say anything. */
+const markupOf = (path: string) => read(path).replace(/<code\b.*?<\/code>/gs, "");
+
 const pages = readdirSync("dist", { recursive: true, encoding: "utf8" }).filter((path) => {
   return path.endsWith(".html");
 });
@@ -38,7 +41,7 @@ test("every page has a security policy that allows no other origin", () => {
 
 test("every file that a page names is there", () => {
   for (const page of pages) {
-    for (const [, path] of read(page).matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+    for (const [, path] of markupOf(page).matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
       const file = path?.endsWith("/") ? `${path}index.html` : path;
 
       expect(existsSync(`dist${file}`), `${page} names ${path}`).toBe(true);
@@ -76,7 +79,7 @@ test("the footer names the version of the site", () => {
 
 test("links that leave the site open in a new tab, and say so", () => {
   for (const page of pages) {
-    const links = [...read(page).matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
+    const links = [...markupOf(page).matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
 
     for (const link of links) {
       const leaves = /href="https?:/.test(link);
@@ -85,8 +88,8 @@ test("links that leave the site open in a new tab, and say so", () => {
 
       if (leaves) {
         expect(link, page).toMatch(/rel="[^"]*\bnoopener\b/);
-        expect(link, page).toContain('aria-describedby="away"');
-        expect(read(page), page).toContain('id="away"');
+        expect(link, page).toContain('aria-describedby="_away"');
+        expect(read(page), page).toContain('id="_away"');
       }
     }
   }
@@ -94,7 +97,7 @@ test("links that leave the site open in a new tab, and say so", () => {
 
 test("every page has the motion it names, and none for those who asked for less", () => {
   for (const page of pages) {
-    const html = read(page);
+    const html = markupOf(page);
     const known = new Set([...html.matchAll(/@keyframes ([\w-]+)/g)].map(([, name]) => name));
 
     const named = [...html.matchAll(/animation(?:-name)?:([^;}]+)/g)].flatMap(([, value]) =>
@@ -184,18 +187,21 @@ test("a post says in facts what it is, when it was written, and by whom", () => 
 });
 
 test("every page has a title and a text of its own for shared links", () => {
-  const seen = { titles: new Set(), texts: new Set() };
+  // A post may be called like its topic.
+  for (const group of [posts, paths.filter((path) => !posts.includes(path))]) {
+    const seen = { titles: new Set(), texts: new Set() };
 
-  for (const path of paths) {
-    const html = read(`${path}index.html`);
+    for (const path of group) {
+      const html = read(`${path}index.html`);
 
-    seen.titles.add(html.match(/<title>(Airscript \| [^<]+)<\/title>/)?.[1]);
-    seen.texts.add(html.match(/<meta name="description" content="([^"]+)"/)?.[1]);
-  }
+      seen.titles.add(html.match(/<title>(Airscript \| [^<]+)<\/title>/)?.[1]);
+      seen.texts.add(html.match(/<meta name="description" content="([^"]+)"/)?.[1]);
+    }
 
-  for (const [kind, values] of Object.entries(seen)) {
-    expect(values.size, kind).toBe(paths.length);
-    expect(values, kind).not.toContain(undefined);
+    for (const [kind, values] of Object.entries(seen)) {
+      expect(values.size, kind).toBe(group.length);
+      expect(values, kind).not.toContain(undefined);
+    }
   }
 });
 
@@ -296,7 +302,7 @@ describe.runIf(IS_OFFLINE)("what is saved in a browser", () => {
     const saved = savedFiles();
 
     for (const page of saved.filter((path) => path.endsWith("/"))) {
-      const html = read(fileOf(page));
+      const html = markupOf(fileOf(page));
 
       const loaded = [
         ...html.matchAll(/\/_astro\/[\w./-]+/g),

@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { LONG_POST } from "./posts";
+
 const theme = "html[data-theme]";
 
 test.use({ colorScheme: "light" });
@@ -52,8 +54,8 @@ test.describe("a finger", () => {
 
   for (const [name, path, link] of [
     ["button", "/", ".more .button"],
-    ["way to share", "/posts/foss/awesome-steam-deck/", ".side + .prose ~ footer .shares a"],
-    ["neighbor of a post", "/posts/foss/awesome-steam-deck/", ".next a"],
+    ["way to share", LONG_POST, ".side + .prose ~ footer .shares a"],
+    ["neighbor of a post", LONG_POST, ".next a"],
   ] as const) {
     test(`presses a ${name} down`, async ({ page }) => {
       await page.goto(path);

@@ -1,5 +1,5 @@
 import type { Kind } from "./kinds";
-import { slugOf } from "./topics.ts";
+import { slugOf, TOPIC } from "./topics.ts";
 
 interface Draft {
   kind: Kind;
@@ -21,8 +21,11 @@ export const addressPart = (title: string) =>
 /** Where a new post belongs, and what stands in it before its author writes. */
 export function draftOf({ kind, title, topic, day }: Draft) {
   const part = addressPart(title);
+  const name = topic.toLowerCase();
 
   if (!part) throw new Error("A title needs a letter or a number.");
+
+  if (!TOPIC.test(name)) throw new Error("A topic is one or two words of letters and numbers.");
 
   const lines = [
     "---",
@@ -33,7 +36,7 @@ export function draftOf({ kind, title, topic, day }: Draft) {
     `kind: ${kind}`,
     "# Who writes it: hand, assisted, or machine.",
     "# origin: hand",
-    `topic: ${topic.toLowerCase()}`,
+    `topic: ${name}`,
     "tags: []",
     ...(kind === "link" ? ["# The address it is about.", 'link: ""'] : []),
     ...(kind === "article"
@@ -44,5 +47,5 @@ export function draftOf({ kind, title, topic, day }: Draft) {
     "",
   ];
 
-  return { path: `src/content/posts/${slugOf(topic)}/${part}.md`, text: lines.join("\n") };
+  return { path: `src/content/posts/${slugOf(name)}/${part}.md`, text: lines.join("\n") };
 }

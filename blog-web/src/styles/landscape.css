@@ -29,7 +29,7 @@
   position: relative;
   z-index: 1;
   padding-top: clamp(1.25rem, 3.5vh, 3rem);
-  /* Beside a tile or a row the picture can be touched. */
+  /* Beside the words the picture can be touched. */
   pointer-events: none;
 }
 

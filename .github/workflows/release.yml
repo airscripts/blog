@@ -5,7 +5,7 @@ run-name: >-
   || 'release: refresh the texts' }}
 
 # Code goes online with a version only. A text goes online as soon as it is on main, with the code of
-# the newest version.
+# the latest release on GitHub. That one has passed every step below.
 on:
   push:
     tags: ["v[0-9]+.[0-9]+.[0-9]+"]
@@ -14,6 +14,7 @@ on:
     paths:
       - "blog-web/src/content/**"
       - "blog-web/public/images/posts/**"
+      - "blog-web/public/_redirects"
 
   # Once a day, so that new posts on other platforms show up by themselves.
   schedule:
@@ -22,7 +23,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "A version to put online again, such as v2.0.0. Leave it empty for the newest one."
+        description: "A version to put online again, such as v2.0.0. Leave it empty to refresh the texts."
         required: false
         type: string
         default: ""
@@ -42,6 +43,7 @@ jobs:
     timeout-minutes: 5
 
     outputs:
+      name: ${{ steps.find.outputs.name }}
       commit: ${{ steps.find.outputs.commit }}
 
     steps:
@@ -54,15 +56,22 @@ jobs:
 
       - name: Find The Version
         id: find
-        run: bash .github/scripts/version.sh "$WANTED" >> "$GITHUB_OUTPUT"
+
+        run: |
+          latest=$(gh release list --json tagName,isLatest --jq '.[] | select(.isLatest).tagName')
+          bash .github/scripts/version.sh "$latest" "$WANTED" >> "$GITHUB_OUTPUT"
 
         env:
+          GH_TOKEN: ${{ github.token }}
           WANTED: ${{ github.ref_type == 'tag' && github.ref_name || inputs.version }}
 
       # Before anything goes online, so that no version is released without them.
       - name: Find The Notes
-        if: github.ref_type == 'tag'
-        run: bash .github/scripts/notes.sh "$GITHUB_REF_NAME"
+        if: steps.find.outputs.name
+        run: bash .github/scripts/notes.sh "$NAME"
+
+        env:
+          NAME: ${{ steps.find.outputs.name }}
 
   # Before the first version there is nothing that a text could go online with.
   check:
@@ -107,7 +116,7 @@ jobs:
   release:
     name: GitHub Release
     needs: [version, deploy]
-    if: github.ref_type == 'tag'
+    if: github.ref_type == 'tag' || inputs.version
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -122,18 +131,19 @@ jobs:
           ref: ${{ needs.version.outputs.commit }}
           persist-credentials: false
 
-      # A run that is started again finds the release that is there.
+      # A version that is released again is there already, and becomes the latest one.
       - name: Publish The Notes
         run: |
-          bash .github/scripts/notes.sh "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+          bash .github/scripts/notes.sh "$NAME" > "$RUNNER_TEMP/notes.md"
 
-          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release edit "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+          if gh release view "$NAME" > /dev/null 2>&1; then
+            gh release edit "$NAME" --latest --notes-file "$RUNNER_TEMP/notes.md"
           else
-            gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+            gh release create "$NAME" --latest --verify-tag --title "$NAME" \
               --notes-file "$RUNNER_TEMP/notes.md"
           fi
 
         env:
+          NAME: ${{ needs.version.outputs.name }}
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}

@@ -4,10 +4,12 @@ import { z } from "astro/zod";
 
 import { KINDS } from "./data/kinds";
 import { ORIGINS } from "./data/origins";
+import { TOPIC } from "./data/topics";
+import { PICTURE } from "./pictures/files";
 
 const cover = z.strictObject({
   /** A file in `public/images/posts/`. */
-  file: z.string(),
+  file: z.string().regex(PICTURE, "A picture is the name of a PNG, JPEG, or WebP file."),
   alt: z.string().min(1),
   /** Lists show only the middle, so many times larger. */
   zoom: z.number().min(1).optional(),
@@ -24,7 +26,9 @@ const posts = defineCollection({
       summary: z.string().min(1),
       date: z.coerce.date(),
       kind: z.enum(KINDS),
-      topic: z.string().min(1),
+      topic: z
+        .string()
+        .regex(TOPIC, 'A topic is one or two lowercase words, such as "green bytes".'),
       tags: z.array(z.string()).default([]),
       cover: cover.optional(),
       /** Who wrote it. Only its author knows, so nothing else fills it in. */

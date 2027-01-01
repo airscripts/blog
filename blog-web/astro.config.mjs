@@ -4,8 +4,10 @@ import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 
 import { offline } from "./scripts/offline.ts";
+import { html } from "./src/markdown/html.ts";
 import { links } from "./src/markdown/links.ts";
 import { pictures } from "./src/markdown/pictures.ts";
+import { tables } from "./src/markdown/tables.ts";
 
 const latin = "./node_modules";
 
@@ -15,8 +17,9 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [sitemap({ filter: (page) => !page.endsWith("/offline/") }), offline()],
 
-  // The next page is fetched while the pointer moves towards its link.
-  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+  // A page is fetched as soon as its link is in sight, because a finger gives no sign before it
+  // presses. Pages are small, and Astro leaves this out on a slow connection and where data is saved.
+  prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
 
   // Self-hosted, with fallback faces of the same size, so text never moves when a font arrives.
   fonts: [
@@ -88,7 +91,7 @@ export default defineConfig({
 
   markdown: {
     syntaxHighlight: "prism",
-    processor: satteri({ hastPlugins: [links, pictures] }),
+    processor: satteri({ mdastPlugins: [html], hastPlugins: [links, pictures, tables] }),
   },
 
   build: { inlineStylesheets: "always" },

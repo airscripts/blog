@@ -57,16 +57,15 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       # Only the production branch of the project answers here, so a mere preview fails.
-      - name: Wait For The New Version
+      # Its offline worker names every file with a hash, so it changes with a single letter of a text.
+      - name: Wait For The New Files
         run: |
-          version=$(grep -o 'releases/tag/v[0-9.]*' dist/index.html | head -n 1)
-
           for _ in $(seq 20); do
-            if curl -fsS "$ADDRESS" | grep -qF "$version\""; then exit 0; fi
+            if curl -fsS "${ADDRESS}sw.js" | cmp -s - dist/sw.js; then exit 0; fi
             sleep 6
           done
 
-          echo "$ADDRESS does not show $version." >&2
+          echo "$ADDRESS does not show what was built." >&2
           exit 1
 
         env:

@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-const POST = "/posts/foss/building-anally-fast-stuff/";
+import { LONG_POST, PAINTED_POST } from "./posts";
+
+const POST = LONG_POST;
 
 test.describe("with a clipboard", () => {
   test.use({ permissions: ["clipboard-read", "clipboard-write"] });
@@ -82,9 +84,9 @@ test("the way back to the top comes once one has left it", async ({ page }) => {
 });
 
 test("a cover leads to the picture as it was", async ({ page }) => {
-  await page.goto("/posts/life/if-gael-had-turned-back/");
+  await page.goto(PAINTED_POST);
   await page.locator(".cover").click();
-  await expect(page).toHaveURL(/\/images\/posts\/gael\.png$/);
+  await expect(page).toHaveURL(/\/images\/posts\/[\w-]+\.\w+$/);
 });
 
 test.describe("without scripts", () => {

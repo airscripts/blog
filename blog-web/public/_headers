@@ -14,3 +14,7 @@
 
 /js/notifications/worker.js
   Cache-Control: no-cache
+
+# They come from anywhere, so they may not do anything when somebody opens them alone.
+/images/posts/*
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox

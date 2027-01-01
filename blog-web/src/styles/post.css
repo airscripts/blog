@@ -94,7 +94,7 @@
 /* Buttons to share, all equally large. */
 .shares {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, var(--control)));
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.5rem;
   padding: 0;
   list-style: none;
@@ -119,7 +119,7 @@
 }
 
 .shares [data-copied]::after {
-  content: "Copied";
+  content: attr(data-copied);
   position: absolute;
   top: calc(100% + 0.5rem);
   z-index: 1;
@@ -140,7 +140,7 @@
 
 @media (min-width: 40em) {
   .post > footer .shares {
-    grid-template-columns: repeat(8, minmax(0, var(--control)));
+    grid-template-columns: repeat(8, 1fr);
   }
 }
 
@@ -166,6 +166,11 @@
   border-left: var(--pixel) solid var(--soft);
   line-height: 1.35;
   text-decoration: none;
+}
+
+/* The list scrolls, and would cut off a ring around it. */
+.parts a:focus-visible {
+  outline-offset: -3px;
 }
 
 .parts a:hover {
@@ -289,7 +294,7 @@
   text-decoration-thickness: 2px;
 }
 
-.prose a:hover {
+.prose a:is(:hover, :active) {
   background: var(--yellow);
   color: var(--ink);
 }
@@ -319,6 +324,54 @@
   list-style: decimal;
 }
 
+/* A box to tick is a mark already. */
+.prose .task-list-item::before {
+  display: none;
+}
+
+.prose .task-list-item input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0 0.5rem 0 -1.5rem;
+  accent-color: var(--hot);
+}
+
+.prose .table {
+  overflow-x: auto;
+  border: var(--pixel) solid var(--line);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.prose :is(th, td) {
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+  vertical-align: top;
+  /* Words stay whole here, because the table can scroll. */
+  overflow-wrap: normal;
+}
+
+.prose th {
+  background: var(--soft);
+}
+
+.prose td {
+  border-top: 2px solid var(--soft);
+}
+
+.prose .to-center {
+  text-align: center;
+}
+
+.prose .to-right {
+  text-align: right;
+}
+
 .prose blockquote {
   margin-inline: 0;
   padding: 0.25rem 0 0.25rem 1.25rem;
@@ -337,7 +390,7 @@
 }
 
 .prose pre {
-  margin: 0;
+  margin-bottom: 0;
   padding: 1.25rem;
   overflow-x: auto;
   border: var(--pixel) solid var(--line);
@@ -350,6 +403,17 @@
   background: none;
   font-size: 0.875rem;
   line-height: 1.7;
+}
+
+/* The button has a row of its own, so that it never covers a line. */
+@media (scripting: enabled) {
+  .prose pre {
+    padding-top: 3.75rem;
+  }
+}
+
+.prose .code pre {
+  margin: 0;
 }
 
 .prose .code button {
@@ -394,15 +458,14 @@
 }
 
 .post .ways {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
   gap: 1rem;
   margin-top: 1.25rem;
 }
 
 .post .ways .button {
   justify-content: center;
-  min-width: min(14rem, 100%);
 }
 
 .next {

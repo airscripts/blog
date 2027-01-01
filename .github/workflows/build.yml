@@ -44,7 +44,7 @@ jobs:
 
         run: |
           git fetch --depth=1 origin main
-          git restore --source=FETCH_HEAD -- src/content public/images/posts
+          git restore --source=FETCH_HEAD -- src/content public/images/posts public/_redirects
           pnpm elsewhere
 
       - name: Build

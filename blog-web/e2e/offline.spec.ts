@@ -2,6 +2,8 @@ import { expect, type Page, test } from "@playwright/test";
 
 import { IS_OFFLINE } from "../offline/switch";
 
+import { PAINTED_POST } from "./posts";
+
 test.skip(!IS_OFFLINE, "The pages are switched to work with a connection only.");
 test.use({ serviceWorkers: "allow" });
 
@@ -17,13 +19,7 @@ test("every page opens without a connection", async ({ page, context }) => {
   await visit(page);
   await context.setOffline(true);
 
-  for (const path of [
-    "/",
-    "/archives/",
-    "/subscribe/",
-    "/topics/life/",
-    "/posts/life/why-i-grew-my-hair-after-10-years/",
-  ]) {
+  for (const path of ["/", "/archives/", "/subscribe/", "/topics/life/", PAINTED_POST]) {
     const errors: string[] = [];
 
     page.on("pageerror", ({ message }) => errors.push(message));
@@ -66,7 +62,7 @@ test("a connection that hangs does not hold back a saved page", async ({ page, c
 test("a saved post shows its painting without a connection", async ({ page, context }) => {
   await visit(page);
   await context.setOffline(true);
-  await page.goto("/posts/life/if-gael-had-turned-back/");
+  await page.goto(PAINTED_POST);
 
   const width = () =>
     page.locator(".cover img").evaluate((picture: HTMLImageElement) => picture.naturalWidth);

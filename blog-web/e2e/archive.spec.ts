@@ -1,33 +1,67 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { LONG_POST } from "./posts";
+
 const shown = (page: Page) => page.locator("[data-words]:not([hidden])");
+
+/** The title of a post that is there, to look for. */
+const titleOf = (page: Page) => page.locator(".entry a").first().innerText();
 
 test("words and a kind together decide what the archive shows", async ({ page }) => {
   await page.goto("/archives/");
 
   const all = await shown(page).count();
+  const title = await titleOf(page);
   const field = page.getByRole("searchbox", { name: "Find A Post" });
 
-  await field.fill("DARK souls");
-  await expect(shown(page)).toHaveCount(1);
-  await expect(page.locator("#found")).toHaveText("1 post");
+  await field.fill(title.toUpperCase());
+  await expect(shown(page).first()).toContainText(title);
+  expect(await shown(page).count()).toBeLessThan(all);
+  await expect(page.locator("#found")).toHaveText(/^\d+ posts?$/);
 
-  await page.getByRole("radio", { name: "Elsewhere" }).check();
+  await field.fill("no post has such words");
   await expect(shown(page)).toHaveCount(0);
   await expect(page.getByText("Nothing found.")).toBeVisible();
   await expect(page.locator("[data-year]:not([hidden])")).toHaveCount(0);
 
   await field.fill("");
+  await page.getByRole("radio", { name: "Elsewhere" }).check();
+  await expect(page.locator(".entry:visible")).toHaveCount(0);
+
   await page.getByRole("radio", { name: "All" }).check();
   await expect(shown(page)).toHaveCount(all);
 });
 
-test("the address of an old tag opens the archive with its posts", async ({ page }) => {
-  await page.goto("/archives/#find=dark-souls");
+test("what one looked for is still there after a post was read", async ({ page }) => {
+  await page.goto("/archives/");
 
-  await expect(page.getByRole("searchbox")).toHaveValue("dark souls");
-  await expect(shown(page)).toHaveCount(1);
-  await expect(shown(page)).toContainText("If Gael Had Turned Back");
+  const title = await titleOf(page);
+
+  const kind = await shown(page).filter({ hasText: title }).first().getAttribute("data-kind");
+  const choice = page.locator(`[name=kind][value="${kind}"]`);
+
+  await page.getByRole("searchbox").fill(title);
+  await choice.check();
+
+  const count = await shown(page).count();
+
+  await page.getByRole("link", { name: title }).first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+  await page.goBack();
+
+  await expect(page.getByRole("searchbox")).toHaveValue(title);
+  await expect(choice).toBeChecked();
+  await expect(shown(page)).toHaveCount(count);
+});
+
+test("the address of an old tag opens the archive with its posts", async ({ page }) => {
+  await page.goto("/archives/#find=open-source");
+
+  await expect(page.getByRole("searchbox")).toHaveValue("open source");
+  await expect(shown(page).first()).toBeVisible();
+
+  await page.evaluate(() => (location.hash = "find=no-such-words"));
+  await expect(shown(page)).toHaveCount(0);
 });
 
 test("a strange address shows words and runs nothing", async ({ page }) => {
@@ -41,10 +75,14 @@ test("a strange address shows words and runs nothing", async ({ page }) => {
 });
 
 test("the topic of a post leads to everything about it", async ({ page }) => {
-  await page.goto("/posts/life/if-gael-had-turned-back/");
-  await page.getByRole("link", { name: "Life", exact: true }).click();
+  await page.goto(LONG_POST);
 
-  await expect(page).toHaveURL(/\/topics\/life\/$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Life");
-  await expect(page.getByRole("link", { name: "If Gael Had Turned Back" })).toBeVisible();
+  const title = await page.getByRole("heading", { level: 1 }).innerText();
+  const topic = page.locator(".post .topic");
+  const name = await topic.innerText();
+
+  await topic.click();
+  await expect(page).toHaveURL(/\/topics\/[\w-]+\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+  await expect(page.getByRole("link", { name: title })).toBeVisible();
 });

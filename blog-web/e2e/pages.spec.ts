@@ -1,14 +1,16 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
+import { LONG_POST, PAINTED_POST } from "./posts";
+
 /** A post with a cover, one with code, and every other kind of page. */
 const PAGES = [
   "/",
   "/archives/",
   "/subscribe/",
   "/topics/life/",
-  "/posts/life/why-i-grew-my-hair-after-10-years/",
-  "/posts/foss/building-anally-fast-stuff/",
+  PAINTED_POST,
+  LONG_POST,
   "/offline/",
   "/not-here/",
 ];
@@ -74,8 +76,8 @@ test("what repeats has one size, whatever it holds", async ({ page }) => {
     ["/archives/", ".outpost"],
     ["/archives/", ".chip"],
     ["/subscribe/", ".feeds li"],
-    ["/posts/foss/building-anally-fast-stuff/", ".next a"],
-    ["/posts/foss/building-anally-fast-stuff/", "footer .shares li"],
+    [LONG_POST, ".next a"],
+    [LONG_POST, "footer .shares li"],
   ] as const) {
     await page.goto(path);
 
@@ -87,12 +89,7 @@ test("what repeats has one size, whatever it holds", async ({ page }) => {
 });
 
 test("every control is large enough for a finger", async ({ page }) => {
-  for (const path of [
-    "/",
-    "/archives/",
-    "/subscribe/",
-    "/posts/foss/building-anally-fast-stuff/",
-  ]) {
+  for (const path of ["/", "/archives/", "/subscribe/", LONG_POST]) {
     await page.goto(path);
 
     const small = await page

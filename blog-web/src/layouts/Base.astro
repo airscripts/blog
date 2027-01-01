@@ -98,19 +98,20 @@ const factsText = JSON.stringify({ "@context": "https://schema.org", ...facts })
   </head>
 
   <body>
-    <a class="skip" href="#main">
+    <a class="skip" href="#_main">
       Skip To Content
     </a>
     <SiteHeader />
 
-    <main id="main">
+    {/* No heading gets a name that starts like these, so a title in a text may be anything. */}
+    <main id="_main">
       <slot />
     </main>
 
     <SiteFooter />
 
     {/* Read after the name of each link that leaves the site. */}
-    <p id="away" hidden>
+    <p id="_away" hidden>
       Opens in a new tab
     </p>
   </body>

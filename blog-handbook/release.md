@@ -25,8 +25,11 @@ a file of its own beside them:
 | `test.yml` | Tests the built files in a browser |
 | `deploy.yml` | Puts the same files online, only for a version |
 
+A text goes online with the latest release on GitHub. A version whose run failed or was cancelled has no release,
+so no text brings it online.
+
 Releases run one after the other, and only the newest one waits. When a tag was cancelled that way, start its
-run again.
+run again. It stops when a newer version is online by then.
 
 `.github/scripts/version.sh` finds the commit of a version, and refuses one that is not on `main`.
 `notes.sh` beside it takes the notes of a version out of the changelog.
@@ -35,7 +38,7 @@ Dependabot opens pull requests for packages each week and for actions each month
 What the first three need first is in `.github/actions/setup`. Actions are pinned to a commit, so nobody
 can change them from outside.
 
-The last step of the deployment waits until the new version answers at the address of the project. When it does
+The last step of the deployment waits until the new files answer at the address of the project. When it does
 not, the run fails and no release appears on GitHub.
 
 ## Once, For A New Host
@@ -55,8 +58,10 @@ not, the run fails and no release appears on GitHub.
 
 ## Go Back
 
-Run the Release workflow by hand with the version before. Then fix the mistake on `main` and tag a new version.
-When it has to be quicker, choose an earlier deployment on the Cloudflare Pages dashboard and roll back to it.
+Run the Release workflow by hand with the version before. That makes it the latest release, so texts go online with
+it from then on. Then fix the mistake on `main` and tag a new version.
+When it has to be quicker, choose an earlier deployment on the Cloudflare Pages dashboard and roll back to it. Run the workflow
+as well, because the next text or the next morning would bring the mistake back.
 
 Browsers keep a saved copy of the pages. When that is what went wrong, going back does not remove it: see how to
 switch it off in [Architecture](architecture.md#without-a-connection).

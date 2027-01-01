@@ -60,7 +60,7 @@ export function toggleTheme() {
 }
 
 export function startTheme() {
-  const button = document.querySelector<HTMLButtonElement>("#theme");
+  const button = document.querySelector<HTMLButtonElement>("#_theme");
   const system = matchMedia("(prefers-color-scheme: dark)");
 
   if (!button) return;

@@ -23,7 +23,16 @@ export async function coverPaths() {
   const covers = new Map<string, NonNullable<Post["data"]["cover"]>>();
 
   for (const { data } of await allPosts()) {
-    if (data.cover) covers.set(stemOf(data.cover.file), data.cover);
+    if (!data.cover) continue;
+
+    const name = stemOf(data.cover.file);
+    const other = covers.get(name);
+
+    if (other && (other.zoom !== data.cover.zoom || other.invert !== data.cover.invert)) {
+      throw new Error(`Two posts share the cover ${name}, and want it painted in different ways.`);
+    }
+
+    covers.set(name, data.cover);
   }
 
   return [...covers].map(([name, cover]) => ({ params: { name }, props: { cover } }));

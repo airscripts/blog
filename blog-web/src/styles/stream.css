@@ -34,6 +34,14 @@
   line-height: 1.4;
 }
 
+.lost h1 {
+  font-size: clamp(min(3rem, 14vw), 9vw, 5.5rem);
+}
+
+.actions {
+  margin-top: 1.25rem;
+}
+
 .stream {
   width: 100%;
   max-width: 62rem;
@@ -147,7 +155,7 @@
   grid-template-columns: 6rem 1fr;
   gap: 0 1rem;
   align-items: center;
-  min-height: 8.25rem;
+  min-height: 9rem;
   padding-block: 1rem;
   border-top: var(--pixel) solid var(--soft);
 }
@@ -176,7 +184,6 @@
   .entry {
     grid-template-columns: 5rem 1fr;
     gap: 0 0.75rem;
-    min-height: 8.75rem;
   }
 
   .entry .facts {
@@ -199,7 +206,7 @@
   .entry {
     grid-template-columns: 12rem 1fr;
     gap: 0 1.5rem;
-    min-height: 9rem;
+    min-height: 10rem;
   }
 
   .entry :is(h2, h3) {
@@ -372,7 +379,7 @@
   align-items: center;
   justify-content: center;
   min-height: var(--control);
-  padding: 0 0.25rem;
+  text-align: center;
   border: var(--pixel) solid var(--line);
   font: 0.8125rem/1 var(--font-mono);
 }
@@ -389,6 +396,7 @@
 
 @media (forced-colors: active) {
   .chip input:checked + span {
+    forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
   }
@@ -411,4 +419,10 @@
 .more .button {
   justify-content: center;
   min-width: min(14rem, 100%);
+}
+
+@media (max-width: 39.99em) {
+  .more .button {
+    flex: 1;
+  }
 }

@@ -74,7 +74,8 @@
   ::view-transition-old(root),
   ::view-transition-new(root) {
     mask: var(--curtain) 0 0 / auto 1300%;
-    animation: curtain 0.32s steps(12) both;
+    /* Short, because somebody who reads changes pages often. */
+    animation: curtain 0.2s steps(12) both;
     image-rendering: pixelated;
     mix-blend-mode: normal;
   }
@@ -87,7 +88,7 @@
   }
 
   ::view-transition-new(root) {
-    animation-delay: 0.3s;
+    animation-delay: 0.1s;
   }
 }
 
@@ -268,6 +269,8 @@ main {
 .bar .wrap {
   position: relative;
   display: flex;
+  /* With very large text it takes a second row. */
+  flex-wrap: wrap;
   align-items: center;
   gap: 0 min(1.625rem, 3.2vw);
   min-height: var(--bar);
@@ -414,13 +417,15 @@ main {
 .button {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   min-height: 3rem;
-  padding: 0 1.125rem;
+  padding: 0.5rem 1.125rem;
   border: var(--pixel) solid var(--ink);
   background: var(--ink);
   box-shadow: 5px 5px 0 var(--hot);
   color: #ffffff;
   font: 700 0.9375rem/1.2 var(--font-mono);
+  overflow-wrap: anywhere;
   text-decoration: none;
   transition:
     transform 0.12s steps(2),
@@ -444,7 +449,11 @@ html {
 }
 
 @media (hover: none) {
-  :where(a, button, summary, label):active {
+  :where(a, button, summary, label, .entry, .lead):active {
+    translate: 0 2px;
+  }
+
+  :root[data-theme][data-far] .totop:active {
     translate: 0 2px;
   }
 }

@@ -1,5 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { LONG_POST } from "./posts";
+
 const SIZES = [
   { width: 320, height: 780 },
   { width: 390, height: 780 },
@@ -44,14 +46,7 @@ function cutOff(page: Page): Promise<string[]> {
   });
 }
 
-for (const path of [
-  "/",
-  "/archives/",
-  "/subscribe/",
-  "/topics/life/",
-  "/posts/foss/building-anally-fast-stuff/",
-  "/not-here/",
-]) {
+for (const path of ["/", "/archives/", "/subscribe/", "/topics/life/", LONG_POST, "/not-here/"]) {
   test(`${path} cuts no word off with text at 200 percent`, async ({ page }) => {
     await page.goto(path);
 

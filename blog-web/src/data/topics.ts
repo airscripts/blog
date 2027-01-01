@@ -1,7 +1,10 @@
 import type { Post } from "./posts";
 
 /** Topics whose name is no plain word. */
-const WRITTEN: Record<string, string> = { foss: "FOSS" };
+const WRITTEN: Record<string, string> = { ai: "AI", foss: "FOSS" };
+
+/** One spelling for each topic, because its address and its feed come from it. */
+export const TOPIC = /^[a-z0-9]+( [a-z0-9]+)*$/;
 
 export const slugOf = (topic: string) => topic.toLowerCase().replaceAll(" ", "-");
 

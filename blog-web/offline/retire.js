@@ -12,7 +12,7 @@ async function retire() {
 
   await Promise.all(
     names
-      .filter((name) => /^(airscript-|(assets|content|offline|404)-v1\.)/.test(name))
+      .filter((name) => /^(airscript-|(assets|content|offline|404)-v1(\.|$))/.test(name))
       .map((name) => caches.delete(name)),
   );
 

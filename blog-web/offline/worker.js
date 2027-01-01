@@ -6,7 +6,7 @@ const PREFIX = "airscript-";
 const CACHE = PREFIX + VERSION;
 
 /** What the first version of the blog called its stores. */
-const FIRST = /^(assets|content|offline|404)-v1\./;
+const FIRST = /^(assets|content|offline|404)-v1(\.|$)/;
 
 /** How long a page or a file may take before the saved one is shown, in milliseconds. */
 const PAGE_WAIT = 3000;
