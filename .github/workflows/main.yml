@@ -1,0 +1,35 @@
+name: Main
+# Manual runs get a conventional title; blank keeps GitHub's commit or pull request title.
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch' && format('ci: check {0}', github.ref_name) || '' }}
+
+on:
+  # Every base, so a pull request stacked on another one gets its checks too.
+  pull_request:
+
+  push:
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push supersedes an older run on the same branch.
+concurrency:
+  group: main-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check
+    uses: ./.github/workflows/check.yml
+
+  build:
+    name: Build
+    uses: ./.github/workflows/build.yml
+
+  test:
+    name: Test
+    needs: build
+    uses: ./.github/workflows/test.yml

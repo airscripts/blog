@@ -1,0 +1,26 @@
+name: Set Up The Project
+description: Install Node.js, pnpm, and what the project depends on
+
+runs:
+  using: composite
+
+  steps:
+    - name: Install pnpm
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      with:
+        run_install: false
+        package_json_file: blog-web/package.json
+
+    - name: Install Node.js
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+
+      with:
+        node-version: "24"
+        cache: pnpm
+        cache-dependency-path: blog-web/pnpm-lock.yaml
+
+    - name: Install Dependencies
+      shell: bash
+      working-directory: blog-web
+      run: pnpm install --frozen-lockfile

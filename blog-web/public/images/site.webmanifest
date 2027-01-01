@@ -1,0 +1,78 @@
+{
+  "id": "/",
+  "name": "Airscript Blog",
+  "short_name": "Airscript Blog",
+  "description": "The field journal of Airscript: open source, life, and software.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#120726",
+  "background_color": "#1d1238",
+  "categories": ["news", "personalization"],
+  "icons": [
+    {
+      "src": "/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/images/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Archive",
+      "url": "/archives/"
+    },
+    {
+      "name": "Subscribe",
+      "url": "/subscribe/"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/screens/phone-home.png",
+      "sizes": "824x1784",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "The newest post, below Pyro at its camp"
+    },
+    {
+      "src": "/images/screens/phone-post.png",
+      "sizes": "824x1784",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "A post"
+    },
+    {
+      "src": "/images/screens/computer-home.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "The newest post, below Pyro at its camp"
+    }
+  ]
+}

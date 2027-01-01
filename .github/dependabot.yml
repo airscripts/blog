@@ -1,0 +1,46 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: "/blog-web"
+
+    schedule:
+      interval: weekly
+
+    open-pull-requests-limit: 5
+    assignees: [airscripts]
+
+    # A release that was tampered with is usually found within days. Security updates do not wait.
+    cooldown:
+      default-days: 5
+
+    # A new cut of a font changes how the site looks and where its texts break, so people choose it.
+    ignore:
+      - dependency-name: "@fontsource*"
+        update-types: ["version-update:semver-major"]
+
+    commit-message:
+      prefix: chore
+
+    # Small updates come together, and each large one comes alone, because it may break something.
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directories: ["/", "/.github/actions/*"]
+
+    schedule:
+      interval: monthly
+
+    assignees: [airscripts]
+
+    cooldown:
+      default-days: 5
+
+    commit-message:
+      prefix: ci
+
+    groups:
+      actions:
+        patterns: ["*"]

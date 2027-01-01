@@ -1,4 +1,6 @@
-.vscode
-tmp
-public
-resources
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.env

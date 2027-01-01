@@ -1,0 +1,25 @@
+---
+/** A post of this blog in a list. All are equally large, whatever they hold. */
+import { addressOf, type Post } from "../data/posts";
+import Facts from "./Facts.astro";
+import Picture from "./Picture.astro";
+
+interface Props {
+  post: Post;
+  level?: "h2" | "h3";
+}
+
+const { post, level: Title = "h3" } = Astro.props;
+---
+
+<article class="entry">
+  <Picture post={post} />
+
+  <div>
+    <Title>
+      <a href={addressOf(post)}>{post.data.title}</a>
+    </Title>
+    <p class="summary">{post.data.summary}</p>
+    <Facts post={post} />
+  </div>
+</article>

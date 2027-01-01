@@ -1,0 +1,80 @@
+/* The landscape fills the page, and Pyro has the ground below the words for itself. */
+
+.hero {
+  position: relative;
+  flex: 1;
+  padding-bottom: 19rem;
+  overflow: hidden;
+  background: var(--first);
+  color: var(--on);
+}
+
+.landscape {
+  position: absolute;
+  inset: 0 auto auto 0;
+  image-rendering: pixelated;
+}
+
+.hero > button {
+  position: absolute;
+  border: 0;
+  background: none;
+}
+
+.hero > .light {
+  border-radius: 50%;
+}
+
+.words {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(1.25rem, 3.5vh, 3rem);
+  /* Beside a tile or a row the picture can be touched. */
+  pointer-events: none;
+}
+
+.words > * {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.words :is(h1, p, img, a, button) {
+  pointer-events: auto;
+}
+
+.words h1 {
+  line-height: 0.85;
+}
+
+/* Beside the words there is room for Pyro, so the page needs none below them. */
+@media (min-width: 62.5em) {
+  .hero {
+    padding-bottom: 7rem;
+  }
+
+  .words > * {
+    margin-inline: 0;
+  }
+}
+
+/* It hangs above its place, and grows from there. */
+.bubble {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-width: 78vw;
+  padding: 0.4375rem 0.75rem;
+  border: var(--pixel) solid #1d1238;
+  background: #ffffff;
+  color: #1d1238;
+  font: 400 1.5rem/1.1 var(--font-pixel);
+  text-align: center;
+  pointer-events: none;
+  transform: translate(-50%, -100%) scale(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.18s steps(4);
+}
+
+.bubble.on {
+  transform: translate(-50%, -100%);
+}

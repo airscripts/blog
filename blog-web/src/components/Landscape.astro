@@ -1,0 +1,26 @@
+---
+import "../styles/landscape.css";
+---
+
+{/* The world of Pyro behind a page, with what the page says in front of it. */}
+<section class="hero">
+  <canvas class="landscape" aria-hidden="true"></canvas>
+
+  <div class="wrap words">
+    <slot />
+  </div>
+
+  {/* Scripts show these buttons, and keep each one over what it stands for. */}
+  <button class="light" type="button" aria-label="Switch Day And Night" hidden></button>
+  <button class="fire" type="button" aria-label="Stir The Fire" hidden></button>
+  <button class="pyro" type="button" aria-label="Say Hello To Pyro" hidden></button>
+
+  <p class="bubble" aria-hidden="true"></p>
+  <p class="status hide" role="status"></p>
+</section>
+
+<script>
+  import { startHero } from "../scripts/hero";
+
+  startHero();
+</script>

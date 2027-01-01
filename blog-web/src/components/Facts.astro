@@ -1,0 +1,25 @@
+---
+import { dayOf, minutesOf, type Post } from "../data/posts";
+import { topicAddress, topicName } from "../data/topics";
+
+interface Props {
+  post: Post;
+  /** Lets the topic lead to its page, where nothing else is a link. */
+  linked?: boolean;
+}
+
+const { post, linked = false } = Astro.props;
+const { date, topic } = post.data;
+---
+
+<p class="facts">
+  {linked ? (
+    <a class="topic" href={topicAddress(topic)}>
+      {topicName(topic)}
+    </a>
+  ) : (
+    <span class="topic">{topicName(topic)}</span>
+  )}
+  <time datetime={date.toISOString().slice(0, 10)}>{dayOf(date)}</time>
+  <span class="time">{minutesOf(post)} min read</span>
+</p>

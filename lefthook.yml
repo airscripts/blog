@@ -1,0 +1,7 @@
+pre-commit:
+  piped: true
+  follow: true
+
+  commands:
+    precommit:
+      run: make precommit

@@ -1,0 +1,18 @@
+---
+/** Shows what a click brings: a moon by day, a sun by night. It appears once scripts run. */
+const icons = {
+  night:
+    "M3 1h2v1h-2zM2 2h3v1h-3zM1 3h4v1h-4zM1 4h4v1h-4zM1 5h4v1h-4zM1 6h5v1h-5zM1 7h9v1h-9zM2 8h7v1h-7zM3 9h5v1h-5z",
+  day: "M5 0h1v1h-1zM1 1h1v1h-1zM9 1h1v1h-1zM4 2h3v1h-3zM3 3h5v1h-5zM2 4h7v1h-7zM0 5h1v1h-1zM2 5h7v1h-7zM10 5h1v1h-1zM2 6h7v1h-7zM3 7h5v1h-5zM4 8h3v1h-3zM1 9h1v1h-1zM9 9h1v1h-1zM5 10h1v1h-1z",
+};
+---
+
+<button class="theme" id="theme" type="button" aria-label="Switch To Night" hidden>
+  {Object.entries(icons).map(([brings, shape]) => (
+    <svg viewBox="0 0 11 11" data-brings={brings} aria-hidden="true">
+      <path d={shape} />
+    </svg>
+  ))}
+
+  <span aria-hidden="true"></span>
+</button>

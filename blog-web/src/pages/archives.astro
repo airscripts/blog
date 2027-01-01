@@ -1,0 +1,97 @@
+---
+import "../styles/stream.css";
+
+import Entry from "../components/Entry.astro";
+import Outpost from "../components/Outpost.astro";
+import { KIND_NAMES, KINDS } from "../data/kinds";
+import { allPosts } from "../data/library";
+import { outposts } from "../data/posts";
+import Base from "../layouts/Base.astro";
+
+const posts = await allPosts();
+
+const used = KINDS.filter((kind) => posts.some(({ data }) => data.kind === kind));
+const filters = [
+  { value: "all", name: "All" },
+  ...used.map((kind) => ({ value: kind, name: KIND_NAMES[kind].many })),
+  { value: "elsewhere", name: "Elsewhere" },
+];
+
+const yearOf = (date: Date) => date.getUTCFullYear();
+const years = [
+  ...new Set(
+    [...posts.map(({ data }) => data.date), ...outposts.map(({ date }) => date)].map(yearOf),
+  ),
+].sort((a, b) => b - a);
+---
+
+<Base
+  title="Archive"
+  description="Everything I wrote, here and on other platforms, year by year."
+  picture="/images/share/archives.png"
+>
+  <div class="wrap stream archive">
+    <header>
+      <h1>Archive</h1>
+      <p>Everything I wrote, here and on other platforms.</p>
+    </header>
+
+    <form class="find" id="find" role="search">
+      <label>
+        <span class="hide">Find A Post</span>
+        <input type="search" name="words" placeholder="Find a post" autocomplete="off" />
+      </label>
+
+      <fieldset>
+        <legend class="hide">Kind</legend>
+        {filters.map(({ value, name }, index) => (
+          <label class="chip">
+            <input type="radio" name="kind" value={value} checked={index === 0} />
+            <span>{name}</span>
+          </label>
+        ))}
+      </fieldset>
+    </form>
+
+    <p class="hide" id="found" role="status"></p>
+    <p class="nothing" id="nothing" hidden>
+      Nothing found. Try fewer words.
+    </p>
+
+    {years.map((year) => (
+      <section aria-labelledby={`year-${year}`} data-year>
+        <h2 id={`year-${year}`}>{year}</h2>
+
+        {posts
+          .filter(({ data }) => yearOf(data.date) === year)
+          .map((post) => (
+            <div
+              data-kind={post.data.kind}
+              data-words={`${post.data.title} ${post.data.summary} ${post.data.topic} ${post.data.tags.join(" ")}`.toLowerCase()}
+            >
+              <Entry post={post} />
+            </div>
+          ))}
+
+        <ul>
+          {outposts
+            .filter(({ date }) => yearOf(date) === year)
+            .map((outpost) => (
+              <li
+                data-kind="elsewhere"
+                data-words={`${outpost.title} ${outpost.platform}`.toLowerCase()}
+              >
+                <Outpost outpost={outpost} />
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<script>
+  import { startFind } from "../scripts/find";
+
+  startFind();
+</script>

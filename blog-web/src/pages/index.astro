@@ -1,0 +1,84 @@
+---
+import "../styles/stream.css";
+
+import Entry from "../components/Entry.astro";
+import Facts from "../components/Facts.astro";
+import Landscape from "../components/Landscape.astro";
+import Outpost from "../components/Outpost.astro";
+import Picture from "../components/Picture.astro";
+import { person, site } from "../data/site";
+import { allPosts } from "../data/library";
+import { addressOf, outposts } from "../data/posts";
+import Base from "../layouts/Base.astro";
+
+const SHOWN = 5;
+
+const [latest, ...rest] = await allPosts();
+
+const facts = {
+  "@type": "Blog",
+  name: `${site.title} ${site.name}`,
+  description: site.description,
+  url: Astro.site?.href,
+  inLanguage: "en",
+  author: person,
+};
+---
+
+<Base facts={facts}>
+  <div class="strip">
+    <Landscape>
+      <header>
+        <h1>Hey there!</h1>
+        <p>I'm Francesco, known as Airscript on the web. This is my field journal.</p>
+      </header>
+    </Landscape>
+  </div>
+
+  <div class="wrap stream">
+    {latest && (
+      <section aria-labelledby="latest">
+        <h2 id="latest">Latest</h2>
+
+        <article class="lead">
+          <Picture post={latest} first />
+
+          <div>
+            <h3>
+              <a href={addressOf(latest)}>{latest.data.title}</a>
+            </h3>
+            <p class="summary">{latest.data.summary}</p>
+            <Facts post={latest} />
+          </div>
+        </article>
+      </section>
+    )}
+
+    <section aria-labelledby="journal">
+      <h2 id="journal">From The Journal</h2>
+      {rest.slice(0, SHOWN).map((post) => (
+        <Entry post={post} />
+      ))}
+    </section>
+
+    <section aria-labelledby="elsewhere">
+      <h2 id="elsewhere">Also Written Elsewhere</h2>
+      <ul>
+        {outposts.slice(0, SHOWN).map((outpost) => (
+          <li>
+            <Outpost outpost={outpost} />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <p class="more">
+      <a class="button" href="/archives/">
+        Open The Archive
+      </a>
+      <a class="button" href="/subscribe/">
+        Subscribe By RSS
+      </a>
+    </p>
+  </div>
+</Base>

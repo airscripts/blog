@@ -1,0 +1,448 @@
+/* A post: quiet paper, one column, and nothing that moves beside the words. */
+
+.post {
+  --measure: 42rem;
+
+  width: 100%;
+  max-width: 68rem;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.post > header {
+  max-width: 50rem;
+  margin-bottom: 2rem;
+}
+
+.post h1 {
+  margin-block: 0.75rem;
+  font-size: clamp(min(3rem, 14vw), 9vw, 5rem);
+  line-height: 0.88;
+  text-wrap: balance;
+}
+
+.post > header .summary {
+  color: var(--quiet);
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.post > header .facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(0.5rem, 3vw, 1.25rem);
+  color: var(--quiet);
+  font: 0.8125rem/1.7 var(--font-mono);
+}
+
+.post > header .topic {
+  color: var(--mark);
+  font-weight: 700;
+
+  /* Large enough for a finger, and no higher than the line for the eye. */
+  margin-block: -0.75rem;
+  padding-block: 0.75rem;
+}
+
+.glyph {
+  flex: none;
+}
+
+/* Who wrote it, and how much, on a line of its own below the summary. */
+.made {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 1.25rem;
+  color: var(--quiet);
+  font: 0.8125rem/1.7 var(--font-mono);
+}
+
+.flair {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  padding: 0 0.625rem 0 0.5rem;
+  border: 2px solid var(--line);
+  background: var(--soft);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.flair .glyph {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--mark);
+}
+
+.cover {
+  display: block;
+  margin-bottom: 2rem;
+  /* Outside the picture, so that its pixels stay whole. */
+  box-shadow: 0 0 0 var(--pixel) var(--line);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Buttons to share, all equally large. */
+.shares {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, var(--control)));
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.shares :is(a, button) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--control);
+  padding: 0;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.shares :is(a, button):hover,
+.shares [data-copied] {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.shares [data-copied]::after {
+  content: "Copied";
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  z-index: 1;
+  left: -2px;
+  padding: 0.25rem 0.5rem;
+  background: var(--ink);
+  color: #ffffff;
+  font: 700 0.75rem/1.4 var(--font-mono);
+}
+
+.side .spread {
+  display: none;
+}
+
+.post > footer .shares {
+  margin-top: 1rem;
+}
+
+@media (min-width: 40em) {
+  .post > footer .shares {
+    grid-template-columns: repeat(8, minmax(0, var(--control)));
+  }
+}
+
+/* The list of parts stands beside the text where there is room, and folds up where not. */
+.parts {
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+.parts summary {
+  min-height: var(--control);
+  font: 700 0.875rem/var(--control) var(--font-mono);
+  cursor: var(--pointer);
+}
+
+.parts ol {
+  list-style: none;
+}
+
+.parts a {
+  display: block;
+  padding: 0.75rem 0 0.75rem 0.875rem;
+  border-left: var(--pixel) solid var(--soft);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.parts a:hover {
+  border-color: var(--hot);
+}
+
+.parts a[aria-current] {
+  border-color: var(--hot);
+  font-weight: 700;
+}
+
+.prose,
+.post > footer {
+  max-width: var(--measure);
+}
+
+@media (min-width: 62.5em) {
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) 15rem;
+    justify-content: space-between;
+  }
+
+  .post > * {
+    grid-column: 1;
+  }
+
+  .post > :is(header, .next) {
+    grid-column: 1 / -1;
+  }
+
+  /* The side ends where the words end, above the cards of other posts. */
+  .post > .cover {
+    grid-row: 2;
+  }
+
+  .post > .prose {
+    grid-row: 3;
+  }
+
+  .post > footer {
+    grid-row: 4;
+  }
+
+  .post > .next {
+    grid-row: 5;
+  }
+
+  .side {
+    grid-area: 2 / 2 / 5 / 3;
+  }
+
+  /* It follows the reader as far as its column goes, which ends with the words. */
+  .side > div {
+    position: sticky;
+    top: calc(var(--bar) + 1.5rem);
+  }
+
+  /* A long list scrolls by itself on a low screen. */
+  .parts ol {
+    max-height: calc(100vh - 20rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .side .spread {
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+
+  .side .spread p {
+    font: 700 0.875rem/var(--control) var(--font-mono);
+  }
+}
+
+/* A picture in the text leads to the original. */
+.picture {
+  display: block;
+  box-shadow: 0 0 0 var(--pixel) var(--line);
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* The text itself. */
+.prose {
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.prose > * + * {
+  margin-top: 1.25em;
+}
+
+.prose h2 {
+  margin-top: 1.5em;
+  font-size: clamp(min(2.25rem, 11vw), 5vw, 2.75rem);
+  line-height: 1;
+}
+
+.prose > h2:first-child {
+  margin-top: 0;
+}
+
+.prose h2 + * {
+  margin-top: 0.5em;
+}
+
+.prose h3 {
+  font-size: 1.875rem;
+  line-height: 1;
+}
+
+.prose a {
+  text-decoration-color: var(--hot);
+  text-decoration-thickness: 2px;
+}
+
+.prose a:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.prose :is(ul, ol) {
+  display: grid;
+  gap: 0.5em;
+  padding-left: 1.5rem;
+  list-style: none;
+}
+
+.prose ul li {
+  position: relative;
+}
+
+.prose ul li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: -1.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--hot);
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 6px solid var(--hot);
+  color: var(--quiet);
+}
+
+.prose code {
+  padding: 0.1em 0.35em;
+  background: var(--soft);
+  font: 0.85em/1.5 var(--font-mono);
+}
+
+.prose .code {
+  position: relative;
+}
+
+.prose pre {
+  margin: 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  border: var(--pixel) solid var(--line);
+  background: var(--deepest);
+  color: #ffffff;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.prose .code button {
+  position: absolute;
+  top: var(--pixel);
+  right: var(--pixel);
+  min-width: 5rem;
+  min-height: var(--control);
+  border: 0;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 700 0.8125rem/1 var(--font-mono);
+}
+
+.token:is(.property, .keyword, .tag) {
+  color: #ff85b7;
+}
+
+.token:is(.string, .attr-value) {
+  color: #ffd447;
+}
+
+.token:is(.number, .boolean, .function) {
+  color: #ffa773;
+}
+
+.token:is(.comment, .punctuation, .operator) {
+  color: #c9b8e8;
+}
+
+/* The end. */
+.post > footer {
+  width: 100%;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: var(--pixel) solid var(--line);
+  font-size: 1.1875rem;
+}
+
+.post > footer > p:not(:first-child, .ways) {
+  margin-top: 2rem;
+}
+
+.post .ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.post .ways .button {
+  justify-content: center;
+  min-width: min(14rem, 100%);
+}
+
+.next {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 1rem;
+  margin-top: 3.5rem;
+}
+
+.next a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 7.5rem;
+  padding: 1.25rem;
+  border: var(--pixel) solid var(--line);
+  background: var(--panel);
+  text-decoration: none;
+}
+
+.next span {
+  color: var(--mark);
+  font: 700 0.8125rem/1.5 var(--font-mono);
+}
+
+.next b {
+  font: 400 1.75rem/1 var(--font-pixel);
+}
+
+.next a:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.next a:hover span {
+  color: var(--ink);
+}
+
+@media (min-width: 40em) {
+  .next {
+    grid-template-columns: 1fr 1fr;
+  }
+}

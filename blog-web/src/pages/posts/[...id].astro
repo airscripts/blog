@@ -1,0 +1,155 @@
+---
+import "../../styles/post.css";
+
+import { render } from "astro:content";
+
+import Away from "../../components/Away.astro";
+import Facts from "../../components/Facts.astro";
+import Flair from "../../components/Flair.astro";
+import Shares from "../../components/Shares.astro";
+import { coverOf } from "../../data/covers";
+import { KIND_NAMES } from "../../data/kinds";
+import { allPosts } from "../../data/library";
+import { addressOf, wordsOf } from "../../data/posts";
+import { person } from "../../data/site";
+import Base from "../../layouts/Base.astro";
+import { stemOf } from "../../pictures/files";
+import { COVER } from "../../pictures/sizes";
+
+export async function getStaticPaths() {
+  const posts = await allPosts();
+
+  return posts.map((post, index) => ({
+    params: { id: post.id },
+    props: { post, newer: posts[index - 1], older: posts[index + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, summary, date, tags, link, origin } = post.data;
+const words = wordsOf(post);
+
+const cover = coverOf(post);
+const picture = post.data.cover && `/images/share/covers/${stemOf(post.data.cover.file)}.png`;
+const parts = headings.filter(({ depth }) => depth === 2);
+
+const facts = {
+  "@type": "BlogPosting",
+  headline: title,
+  description: summary,
+  articleSection: KIND_NAMES[post.data.kind].one,
+  keywords: tags,
+  wordCount: words,
+  datePublished: date.toISOString().slice(0, 10),
+  inLanguage: "en",
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  image: picture && new URL(picture, Astro.site).href,
+  author: person,
+};
+---
+
+<Base
+  title={title}
+  description={summary}
+  picture={picture}
+  seen={cover?.alt}
+  date={date}
+  facts={facts}
+>
+  <article class="wrap post">
+    <header>
+      <Facts post={post} linked />
+      <h1>{title}</h1>
+      <p class="summary">{summary}</p>
+      <p class="made">
+        {origin && <Flair origin={origin} />}
+        <span>{words.toLocaleString("en-US")} words</span>
+      </p>
+    </header>
+
+    {cover && (
+      <a class="cover" href={cover.original}>
+        <img
+          src={cover.painting}
+          width={COVER.width}
+          height={COVER.height}
+          alt={cover.alt}
+          fetchpriority="high"
+        />
+        <span class="hide">See The Original</span>
+      </a>
+    )}
+
+    <div class="side">
+      <div>
+        <div class="spread">
+          <p>Share</p>
+          <Shares title={title} />
+        </div>
+        {parts.length > 1 && (
+          <details class="parts">
+            <summary>On This Page</summary>
+            <ol>
+              {parts.map(({ slug, text }) => (
+                <li>
+                  <a href={`#${slug}`}>{text}</a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+      </div>
+    </div>
+
+    <div class="prose">
+      {link && (
+        <p>
+          <Away class="button" href={link}>
+            Open {new URL(link).hostname}
+          </Away>
+        </p>
+      )}
+      <Content />
+    </div>
+
+    <footer>
+      <p>If this post resonated with you, I'd love to hear from you.</p>
+      <p class="ways">
+        <Away class="button" href="https://links.airscript.it/contact/">
+          Write To Me
+        </Away>
+        <a class="button" href="/subscribe/">
+          Subscribe By RSS
+        </a>
+      </p>
+      <p>Know somebody who would like it? Share it.</p>
+      <Shares title={title} />
+    </footer>
+
+    <nav class="next" aria-label="More Posts">
+      {[
+        { post: older, name: "Older" },
+        { post: newer, name: "Newer" },
+      ].map(({ post, name }) =>
+        post ? (
+          <a href={addressOf(post)}>
+            <span>{name}</span>
+            <b>{post.data.title}</b>
+          </a>
+        ) : (
+          <a href="/archives/">
+            <span>{name}</span>
+            <b>Open The Archive</b>
+          </a>
+        ),
+      )}
+    </nav>
+  </article>
+</Base>
+
+<script>
+  import { startReading } from "../../scripts/reading";
+
+  startReading();
+</script>

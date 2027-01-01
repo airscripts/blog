@@ -1,0 +1,16 @@
+---
+/** Says openly who wrote a post. */
+import { ORIGIN_NAMES, type Origin } from "../data/origins";
+import Glyph from "./Glyph.astro";
+
+interface Props {
+  origin: Origin;
+}
+
+const { origin } = Astro.props;
+---
+
+<span class="flair" data-origin={origin}>
+  <Glyph name={origin} />
+  {ORIGIN_NAMES[origin]}
+</span>

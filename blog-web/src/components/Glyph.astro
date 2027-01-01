@@ -1,0 +1,20 @@
+---
+import { type Glyph, pathOf } from "../data/glyphs";
+
+interface Props {
+  name: Glyph;
+}
+
+const { name } = Astro.props;
+---
+
+<svg
+  class="glyph"
+  viewBox="0 0 12 12"
+  width="24"
+  height="24"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>
+  <path d={pathOf(name)} fill="currentColor"></path>
+</svg>
