@@ -28,21 +28,6 @@ export class Particles {
     this.specks.push(speck);
   }
 
-  /** A little dust behind a running foot. */
-  kick(x: number, y: number) {
-    for (let index = 0; index < 3; index += 1) {
-      this.add({
-        x,
-        y,
-        speedX: Math.random() * -1 + 0.1,
-        speedY: -Math.random() * 0.7,
-        size: 1,
-        life: 0,
-        color: "#ffb8d5",
-      });
-    }
-  }
-
   burst(x: number, y: number, count = 26) {
     const colors = [PINK, YELLOW, "#ffffff"];
 

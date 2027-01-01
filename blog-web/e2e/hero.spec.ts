@@ -141,11 +141,11 @@ test("the keyboard keeps its place while the light changes", async ({ page }) =>
   await expect(light).toBeFocused();
 });
 
-test("a click on the fire stirs it, and Pyro says thanks", async ({ page }) => {
+test("a click on the long-neck makes it look up", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Stir The Fire" }).click();
+  await page.getByRole("button", { name: "Call The Long-Neck" }).click();
 
-  await expect(page.getByRole("status").last()).toHaveText("Warm. Thank you.");
+  await expect(page.getByRole("status").last()).toHaveText("It looked up. It knows me.");
 });
 
 test("the bubble over Pyro covers no word of the greeting", async ({ page }) => {

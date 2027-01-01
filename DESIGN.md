@@ -51,7 +51,7 @@ The fonts come with the pages, so no other server hears of a visitor.
 
 ## Pages
 
-- **Home:** a slim strip of the camp with a greeting, the newest post, a few older ones, and what was written
+- **Home:** a strip of the shore with a greeting, the newest post, a few older ones, and what was written
   elsewhere.
 - **The archive:** everything by year. Words and a kind decide what it shows.
 - **A topic:** its posts, and a feed of its own.
@@ -67,11 +67,12 @@ The fonts come with the pages, so no other server hears of a visitor.
   the sign of its kind.
 - Other sites show the painting of a post with the logo in its corner.
 
-## The Camp
+## The Shore
 
-- **The camp** is this blog's own place in the world of Pyro: a tent, a fire, and a lake below mountains. Pyro
-  writes in a journal with one of its own feathers, and looks up to think.
-- The sun or moon, the fire, and Pyro answer to a click.
+- **The shore** is this blog's own place in the world of Pyro: a calm lake in the jungle, where long-necks drink far
+  away. Pyro walks along it, and its tracks stay in the mud. So does what one writes.
+- Nothing in a landscape is made by humans, each has one idea, and what lies behind Pyro stays calm.
+- The sun or moon, the nearer long-neck, and Pyro answer to a click.
 - The bubble over Pyro never covers a word.
 - Pyro never carries information that the text does not have.
 

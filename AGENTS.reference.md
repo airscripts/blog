@@ -6,7 +6,7 @@
 - Evidence Schema Version: `4`.
 - Repository Revision: `2f51ef1edaeee90dab513e899c08816c3b4605a7`.
 - Configuration: default signature enabled.
-- Maintainer-Confirmed Decisions: the design and the camp; the B as a sibling of the Plume; four kinds of posts; a
+- Maintainer-Confirmed Decisions: the design and the shore; the B as a sibling of the Plume; four kinds of posts; a
   flair for who wrote a post; repainted pictures; own posts in the center and links to other platforms; no
   messages and no newsletter; all posts of version 1 with their addresses (2027-01-01).
 - Implementation Decisions: the drawings are a cut copy from the site until the shared kit of

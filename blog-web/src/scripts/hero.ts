@@ -9,10 +9,10 @@ import { currentTheme, onThemeChange, setSunset, type Theme, toggleTheme } from 
 const HELLOS = [
   "Dear diary.",
   "Day 24,000,000,000.",
-  "I write with my own feathers.",
+  "I leave tracks, not cookies.",
   "Chapter one: I was hungry.",
-  "Shh. I have an idea.",
-  "One more line. Meep.",
+  "Shh. They are drinking.",
+  "One step at a time. Meep.",
 ];
 
 /** How long the sky takes from day to night, in seconds. */
@@ -39,14 +39,14 @@ export function startHero() {
   const title = hero?.querySelector("header");
   const link = hero?.querySelector(".actions");
   const lightButton = find<HTMLButtonElement>("light");
-  const fireButton = find<HTMLButtonElement>("fire");
+  const longneckButton = find<HTMLButtonElement>("longneck");
   const pyroButton = find<HTMLButtonElement>("pyro");
 
   if (!hero || !canvas || !bubble || !status || !title) return;
-  if (!lightButton || !fireButton || !pyroButton) return;
+  if (!lightButton || !longneckButton || !pyroButton) return;
 
   const landscape = new Landscape(canvas, {
-    lights: { wide: 0.27, narrow: 0.46 },
+    lights: { wide: 0.27, narrow: 0.43 },
   });
 
   const { view, particles } = landscape;
@@ -101,18 +101,27 @@ export function startHero() {
   /** The things to click are drawn, so invisible buttons follow them, and go while a link covers them. */
   const placeButtons = () => {
     const { cell, ground } = view;
-    const { fire, lights } = landscape;
+    const { leader, lights } = landscape;
     const { x, scale } = pyro;
     const light = goal === 1 ? lights.moon : lights.sun;
     const size = Math.max(60 / cell, lights.radius * 2.4);
-    const hot = Math.max(44 / cell, 26 * scale);
 
     place(lightButton, light.x - size / 2, light.y - size / 2, size, size);
-    place(fireButton, fire.x - hot / 2, ground - hot, hot, hot);
-    place(pyroButton, x - 26 * scale, ground - 66 * scale, 78 * scale, 66 * scale);
+    const wide = Math.max(44 / cell, 90 * leader.scale);
+    const high = Math.max(44 / cell, 74 * leader.scale);
+
+    place(longneckButton, leader.x - wide / 2, leader.y - high, wide, high);
+    // The tail is left out, and lies on the other side when Pyro turns.
+    place(
+      pyroButton,
+      x - (pyro.heading > 0 ? 26 : 52) * scale,
+      ground - 66 * scale,
+      78 * scale,
+      66 * scale,
+    );
 
     speech.moveTo(
-      (x + 30 * scale) * cell,
+      (x + pyro.heading * 30 * scale) * cell,
       (ground - 73 * scale - pyro.lift) * cell,
       titleArea && { right: titleArea.right * cell, bottom: titleArea.bottom * cell },
     );
@@ -157,7 +166,8 @@ export function startHero() {
       change?.();
     }
 
-    landscape.fit(cellSize());
+    if (landscape.fit(cellSize())) pyro.settle();
+
     view.follow(step);
 
     if (!still) {
@@ -169,13 +179,14 @@ export function startHero() {
 
     landscape.drawBehind(time, !still);
     pyro.draw(time, still, watched);
-    landscape.drawInFront(pyro.x - 10 * pyro.scale, 60 * pyro.scale, time);
+    landscape.drawInFront(time);
     placeButtons();
   };
 
   // Each picture is a task of its own, or a slow phone would stand still while the page opens.
   const open = async () => {
     landscape.fit(cellSize());
+    pyro.settle();
 
     const sizes = new ResizeObserver(measure);
 
@@ -227,13 +238,12 @@ export function startHero() {
     particles.burst(pyro.x, view.ground - 20 * view.unit);
   });
 
-  fireButton.addEventListener("click", () => {
-    speech.answer("Warm. Thank you.");
+  longneckButton.addEventListener("click", () => {
+    speech.answer("It looked up. It knows me.");
 
     if (isCalm()) return;
 
-    landscape.blaze = 1;
-    pyro.pause(2.4);
-    particles.burst(landscape.fire.x, landscape.fire.y, 18);
+    landscape.call(now);
+    pyro.pause(3);
   });
 }

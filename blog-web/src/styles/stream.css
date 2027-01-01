@@ -2,13 +2,13 @@
 
 .strip {
   display: flex;
-  height: clamp(17rem, 42vh, 24rem);
+  height: clamp(19rem, 52vh, 30rem);
 }
 
 /* On a narrow screen the greeting takes more lines, and Pyro needs the room below them. */
 @media (max-width: 40em) {
   .strip {
-    height: 22.5rem;
+    height: 24rem;
   }
 }
 

@@ -2,7 +2,7 @@
 
 ## Mission And Repository Map
 
-The blog of Airscript: static files built with Astro out of Markdown, with a camp where Pyro writes its journal.
+The blog of Airscript: static files built with Astro out of Markdown, with a shore where Pyro leaves its tracks.
 [PRODUCT.md](PRODUCT.md) holds the principles, [DESIGN.md](DESIGN.md) the look, [COPYWRITING.md](COPYWRITING.md)
 the words, and [blog-handbook/](blog-handbook/README.md) how it works.
 
@@ -12,7 +12,7 @@ the words, and [blog-handbook/](blog-handbook/README.md) how it works.
 | `blog-web/src/content/posts/` | The posts, in a folder for each topic |
 | `blog-web/src/data/` | What is known about posts: kinds, topics, feeds, other platforms |
 | `blog-web/src/pictures/`, `blog-web/src/markdown/` | How pictures are repainted, and what a text becomes |
-| `blog-web/src/world/` | Pixel drawings, the camp, the signs, and Pyro |
+| `blog-web/src/world/` | Pixel drawings, the shore, the signs, and Pyro |
 | `blog-web/src/hero/` | What Pyro does |
 | `blog-assets/` | The logo: `blog-assets/brand/svg/` holds the sources, and `blog-assets/brand/png/` the exports |
 | `blog-handbook/` | Writing, architecture, development, release |

@@ -8,7 +8,7 @@
 [![Blog: notes from the field](blog-assets/brand/png/blog-cover.png)](https://blog.airscript.it)
 
 The field journal of Airscript: open source, life, and what building software teaches. Pyro, a pyroraptor,
-writes along at its camp.
+leaves its tracks beside mine.
 
 - **Four kinds of posts:** articles, notes, links, and things learned today
 - **[The archive](https://blog.airscript.it/archives/):** everything in one place, with what I wrote on other

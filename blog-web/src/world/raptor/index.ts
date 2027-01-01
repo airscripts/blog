@@ -164,7 +164,7 @@ function paint(
 }
 
 /** Draws any animal made of PARTS on the stage of the raptor. */
-function drawAnimal(
+export function drawAnimal(
   context: CanvasRenderingContext2D,
   parts: readonly Part[],
   x: number,

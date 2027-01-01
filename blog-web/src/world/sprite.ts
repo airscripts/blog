@@ -6,14 +6,9 @@ import { stamp } from "./stamp";
 const MATERIALS = {
   body: ["#ffb3d3", "#ff7fb3", "#ff5c9f", "#e04088", "#b52a75", "#5c1350"],
   gold: ["#fff6c4", "#ffe682", "#ffd447", "#ffb52e", "#e88a22", "#7a3012"],
-  fire: ["#ffd077", "#ffae42", "#ff8c2b", "#e8651f", "#bd4520", "#6b2014"],
   dark: ["#3a2466", "#2b1a50", "#1d1238", "#1d1238", "#120726", "#120726"],
   white: ["#ffffff", "#ffffff", "#ffffff", "#f3e8f5", "#dccbe6", "#1d1238"],
   shell: ["#ffffff", "#fff6ee", "#ffeadf", "#f7cfd6", "#d9a3c4", "#5a2a6e"],
-  stone: ["#f3dcf0", "#cfaed8", "#a883bd", "#7f5c9c", "#5d3f7c", "#2a1350"],
-  bark: ["#f2b98f", "#d08a68", "#a9614f", "#824447", "#5f2e42", "#2f1433"],
-  ring: ["#ffe9c9", "#ffdcb0", "#f7c594", "#e0a079", "#b9755f", "#5f2e42"],
-  wing: ["#d3a6ee", "#a673dd", "#7d4cc4", "#5f36a4", "#452585", "#1c0c42"],
 } as const;
 
 export type Material = keyof typeof MATERIALS;

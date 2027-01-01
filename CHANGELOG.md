@@ -10,7 +10,7 @@ All notable changes to the blog are documented here using
 
 ### Added
 
-- A new look: a field journal by day and by night, where Pyro, a pyroraptor, writes at its camp.
+- A new look: a field journal by day and by night, where Pyro, a pyroraptor, leaves its tracks at a lake.
 - Four kinds of posts: articles, notes, links, and things learned today.
 - A feed for each kind and each topic, beside the one for everything, and a page that explains them.
 - A line below each summary that says who wrote a post, and how many words it has.

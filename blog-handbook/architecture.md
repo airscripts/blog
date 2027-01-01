@@ -13,7 +13,7 @@ builds the pages, and small TypeScript modules bring them to life.
 | `src/pages/`, `src/layouts/`, `src/components/` | The pages, their frame, and what they share |
 | `src/styles/` | The styles. `global.css` holds the values that all others use |
 | `src/scripts/` | What starts in the browser, one module for each part of a page |
-| `src/world/` | The tools for pixel drawings, the camp, the signs, and Pyro |
+| `src/world/` | The tools for pixel drawings, the shore, the signs, and Pyro |
 | `src/hero/` | What Pyro does |
 | `scripts/` | Tools: a new post, other platforms, icons, shared pictures, the curtain, the offline worker |
 | `offline/` | What answers in the browser when there is no connection |
