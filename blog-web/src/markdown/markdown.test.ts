@@ -43,7 +43,9 @@ test("HTML stops the build, but not as an example or as a note of the author", a
 test("a picture shows its painting, and leads to the original", async () => {
   const html = await write("![A knight](/images/posts/gael.png)");
 
-  expect(html).toContain('<a class="picture" href="/images/posts/gael.png">');
+  expect(html).toContain(
+    '<a class="picture" href="/images/posts/gael.png" data-astro-prefetch="false">',
+  );
   expect(html).toMatch(
     /<img src="\/images\/painted\/gael\.png" alt="A knight" width="336" height="\d+"/,
   );

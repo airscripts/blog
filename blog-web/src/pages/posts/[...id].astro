@@ -69,7 +69,7 @@ const facts = {
     </header>
 
     {cover && (
-      <a class="cover" href={cover.original}>
+      <a class="cover" href={cover.original} data-astro-prefetch="false">
         <img
           src={cover.painting}
           width={COVER.width}

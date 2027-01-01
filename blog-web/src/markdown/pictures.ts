@@ -28,7 +28,7 @@ export const pictures = defineHastPlugin({
       return {
         type: "element",
         tagName: "a",
-        properties: { className: ["picture"], href: address },
+        properties: { className: ["picture"], href: address, dataAstroPrefetch: "false" },
         children: [
           {
             type: "element",

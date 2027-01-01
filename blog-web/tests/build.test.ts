@@ -113,6 +113,14 @@ test("every page has the motion it names, and none for those who asked for less"
   }
 });
 
+test("only pages are fetched ahead, never a large original", () => {
+  for (const post of posts) {
+    for (const [link] of markupOf(`${post}index.html`).matchAll(/<a [^>]*href="\/images\/[^>]*>/g)) {
+      expect(link, post).toContain('data-astro-prefetch="false"');
+    }
+  }
+});
+
 test("a page stays small, so it is there at once on a slow phone", () => {
   for (const page of pages) {
     const size = gzipSync(read(page)).length;
