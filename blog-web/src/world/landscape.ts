@@ -26,9 +26,16 @@ const LEADER = 1;
 const DRINKS = 9;
 const LOOKS = 5;
 
+/** Below this height, as on a phone on its side, Pyro is smaller and stays below the words. */
+const LOW = 110;
+
 /** Screen cells for each unit of Pyro and of what belongs to it. */
 export const scaleOf = ({ width, height, narrow }: Pick<Easel, "width" | "height" | "narrow">) =>
-  Math.min(3.2, (height * (narrow ? 0.42 : 0.53)) / 66, (width * (narrow ? 0.8 : 0.56)) / 142);
+  Math.min(
+    3.2,
+    (height * (narrow ? 0.42 : height < LOW ? 0.47 : 0.53)) / 66,
+    (width * (narrow ? 0.8 : 0.56)) / 142,
+  );
 
 /** The shore of a lake in the jungle, where long-necks drink and Pyro leaves its tracks. */
 export class Landscape {

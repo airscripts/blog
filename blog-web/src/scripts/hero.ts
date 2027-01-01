@@ -58,6 +58,7 @@ export function startHero() {
   let linkArea: Area | undefined;
   let now = 0;
   let hellos = 0;
+  let isSeen = true;
 
   /** The page changes its colors when the sun touches the hills. */
   let halfway: (() => void) | undefined;
@@ -108,7 +109,7 @@ export function startHero() {
 
     place(lightButton, light.x - size / 2, light.y - size / 2, size, size);
     const wide = Math.max(44 / cell, 90 * leader.scale);
-    const high = Math.max(44 / cell, 74 * leader.scale);
+    const high = Math.max(44 / cell, 104 * leader.scale);
 
     place(longneckButton, leader.x - wide / 2, leader.y - high, wide, high);
     // The tail is left out, and lies on the other side when Pyro turns.
@@ -168,6 +169,9 @@ export function startHero() {
 
     if (landscape.fit(cellSize())) pyro.settle();
 
+    // Nobody sees it, so only the light goes on, which the whole page follows.
+    if (!isSeen && !still) return;
+
     view.follow(step);
 
     if (!still) {
@@ -195,6 +199,10 @@ export function startHero() {
     while (landscape.warm()) await breathe();
 
     drawStill = startClock(draw);
+
+    new IntersectionObserver(([entry]) => {
+      isSeen = entry!.isIntersecting;
+    }).observe(hero);
   };
 
   void open();

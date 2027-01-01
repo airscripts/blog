@@ -115,7 +115,9 @@ test("every page has the motion it names, and none for those who asked for less"
 
 test("only pages are fetched ahead, never a large original", () => {
   for (const post of posts) {
-    for (const [link] of markupOf(`${post}index.html`).matchAll(/<a [^>]*href="\/images\/[^>]*>/g)) {
+    for (const [link] of markupOf(`${post}index.html`).matchAll(
+      /<a [^>]*href="\/images\/[^>]*>/g,
+    )) {
       expect(link, post).toContain('data-astro-prefetch="false"');
     }
   }

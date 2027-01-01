@@ -86,3 +86,23 @@ test("the topic of a post leads to everything about it", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
   await expect(page.getByRole("link", { name: title })).toBeVisible();
 });
+
+test("going to the content keeps the search", async ({ page }) => {
+  await page.goto("/archives/");
+
+  const field = page.locator("[name=words]");
+  const shown = page.locator("[data-words]:not([hidden])");
+  const title = (await page.locator("[data-words]").first().getAttribute("data-words"))!;
+
+  await field.fill(title);
+
+  const count = await shown.count();
+
+  await page.evaluate(() => {
+    location.hash = "_main";
+  });
+
+  await page.waitForTimeout(100);
+  await expect(field).toHaveValue(title);
+  await expect(shown).toHaveCount(count);
+});

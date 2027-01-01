@@ -40,7 +40,7 @@ by hand.
   no task blocks the page.
 - A part of the landscape is kept as numbered tones. A new light only gives the tones other colors, so the
   sunset stays smooth.
-- Mountains, trees, and the meadow stand still, so each is one picture of numbered tones (`world/backdrop.ts`).
+- The woods, the lake, and its shore stand still, so each is one picture of numbered tones (`world/backdrop.ts`).
 - Styles of a page are part of its HTML.
 
 ## Without A Connection

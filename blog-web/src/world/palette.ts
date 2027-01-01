@@ -49,7 +49,7 @@ export const PINK = "#ff5c9f";
 export const YELLOW = "#ffd447";
 
 /** The layers of land, which each have a lit and a dark tone too. */
-export type Layer = "far" | "hill" | "wood" | "near";
+type Layer = "far" | "hill" | "wood" | "near";
 
 const LAYERS: readonly Layer[] = ["far", "hill", "wood", "near"];
 

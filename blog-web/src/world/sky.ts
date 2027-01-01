@@ -64,12 +64,15 @@ export function paintSky({ width, height, colors }: Easel): HTMLCanvasElement {
 /** What leaves sinks on the right while what comes climbs from the left. RISE says how high they
  * stand, and TO_NIGHT which of the two is coming. */
 export function placeLights(view: View, rise: number, toNight: boolean): Lights {
-  const { width, height, narrow, night } = view;
+  const { width, height, narrow, night, title } = view;
   const widest = width * (narrow ? 0.145 : 0.085);
   const radius = Math.max(14, Math.round(Math.min(height * 0.125, widest)));
 
   const x = width * (narrow ? 0.8 : 0.84);
-  const y = height * rise;
+  // Words end above the disc, which is as bright as they are at night. Beside them is room only on a
+  // wide screen.
+  const free = narrow && title ? title.bottom + radius : 0;
+  const y = Math.max(height * rise, free);
 
   const turned = toNight ? night : 1 - night;
   const out = ease(turned * 1.55);

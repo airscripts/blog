@@ -41,6 +41,11 @@ export function startFind() {
   // address brings back what one looked for, after a post was read.
   const read = () => {
     const wanted = new URLSearchParams(location.hash.slice(1));
+    const isPlace = location.hash && !wanted.has("find") && !wanted.has("kind");
+
+    // Somebody went to a place on the page, such as its content, and keeps the search.
+    if (isPlace) return;
+
     const kind = kinds.find(({ value }) => value === wanted.get("kind")) ?? kinds[0]!;
 
     field.value = (wanted.get("find") ?? "").replaceAll("-", " ");
