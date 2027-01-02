@@ -195,6 +195,7 @@
 @media (max-width: 15em) {
   .entry {
     grid-template-columns: 1fr;
+    min-height: 11.75rem;
   }
 
   .entry > :is(img, .sign) {
@@ -270,6 +271,12 @@
 @media (max-width: 23em) {
   .outpost {
     min-height: 7.25rem;
+  }
+}
+
+@media (max-width: 15em) {
+  .outpost {
+    min-height: 11.75rem;
   }
 }
 

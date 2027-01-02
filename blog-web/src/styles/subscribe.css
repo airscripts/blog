@@ -46,6 +46,7 @@
 @media (max-width: 17em) {
   .feeds li {
     grid-template-columns: 1fr;
+    min-height: 12.25rem;
   }
 
   .feeds .button {

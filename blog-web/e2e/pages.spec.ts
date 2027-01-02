@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
+import { sizesOf } from "./boxes";
 import { LONG_POST, PAINTED_POST } from "./posts";
 
 /** A post with a cover, one with code, and every other kind of page. */
@@ -55,18 +56,6 @@ test("a page below 320 pixels scrolls and is not squeezed", async ({ page }) => 
 
   expect(box?.width).toBe(320);
 });
-
-/** The different sizes of the boxes that SELECTOR finds. */
-const sizesOf = (page: Page, selector: string) =>
-  page.locator(selector).evaluateAll((boxes) => [
-    ...new Set(
-      boxes.map((box) => {
-        const { width, height } = box.getBoundingClientRect();
-
-        return `${Math.round(width)}x${Math.round(height)}`;
-      }),
-    ),
-  ]);
 
 test("what repeats has one size, whatever it holds", async ({ page }) => {
   for (const [path, box] of [

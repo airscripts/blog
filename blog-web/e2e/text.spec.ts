@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { sizesOf } from "./boxes";
 import { LONG_POST } from "./posts";
 
 const SIZES = [
@@ -62,3 +63,19 @@ for (const path of ["/", "/archives/", "/subscribe/", "/topics/life/", LONG_POST
     }
   });
 }
+
+test("rows keep one size with text at 200 percent", async ({ page }) => {
+  for (const [path, box] of [
+    ["/", ".entry"],
+    ["/archives/", ".entry"],
+    ["/archives/", ".outpost"],
+    ["/subscribe/", ".feeds li"],
+  ] as const) {
+    await page.goto(path);
+
+    for (const size of SIZES) {
+      await page.setViewportSize(size);
+      expect(await sizesOf(page, box), `${box} of ${path} at ${size.width}px`).toHaveLength(1);
+    }
+  }
+});

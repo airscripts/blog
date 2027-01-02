@@ -7,9 +7,9 @@ and `blog-web/src/world/palette.ts` those of the drawings. Change them there fir
 
 ## Logo
 
-A B whose stem is one upright feather, and whose bowls are the rest of the wing. It stands beside the A of the
-site and the L of Links, and has the same cuts in its rim and the same colors, from yellow at the top to violet at
-the foot. The files are in [blog-assets](blog-assets/README.md).
+An open book whose two pages are the vanes of a feather, held at an angle as one holds a book. It stands beside the
+A of the site and the chain of Links, and has the same cuts in its rim and the same colors, from yellow at the top to
+violet at the foot. The files are in [blog-assets](blog-assets/README.md).
 
 - Leave free space around it, a quarter of its height at least.
 - On a picture it stands on a square of ink, never on the sky.

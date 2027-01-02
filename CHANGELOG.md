@@ -6,7 +6,7 @@ All notable changes to the blog are documented here using
 
 ## [Unreleased]
 
-## [2.0.0] - 2027-01-01
+## [2.0.0] - 2027-01-02
 
 ### Added
 
