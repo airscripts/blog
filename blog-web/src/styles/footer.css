@@ -1,0 +1,61 @@
+/* The last line of the page, on the ground that Pyro walks on. */
+
+.footer {
+  background: var(--deepest);
+  color: #ffffff;
+  font-size: 0.9375rem;
+}
+
+.footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 2rem;
+  padding-block: 0.5rem;
+}
+
+.footer p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 0.3em;
+}
+
+.footer .facts {
+  gap: 0 1.75rem;
+}
+
+.footer a {
+  display: inline-block;
+  min-height: var(--control);
+  min-width: var(--control);
+  line-height: var(--control);
+  text-align: center;
+}
+
+.footer a:hover {
+  color: var(--yellow);
+}
+
+/* The ground is dark by day too, so the button keeps the colors of the night. */
+.footer .button {
+  margin-block: 0.5rem 0.75rem;
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+@media (max-width: 62.49em) {
+  .footer .button {
+    flex-basis: 100%;
+    justify-content: center;
+    max-width: 34rem;
+  }
+}
+
+/* The line of the footer is in the font of the text, whatever a page does with its own facts. */
+.footer .facts {
+  font: inherit;
+}

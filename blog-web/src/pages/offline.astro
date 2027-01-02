@@ -1,0 +1,19 @@
+---
+import Landscape from "../components/Landscape.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="You Are Offline" hidden>
+  <Landscape>
+    <header class="lost">
+      <h1>No Signal.</h1>
+      <p>This page needs a connection. Pyro does not.</p>
+    </header>
+
+    <p class="actions">
+      <a class="button" href="/">
+        Back To The Journal
+      </a>
+    </p>
+  </Landscape>
+</Base>

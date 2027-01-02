@@ -1,7 +1,36 @@
 # Changelog
-All notable changes to this project will be documented in this file.  
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) with some edits,
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+All notable changes to the blog are documented here using
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions before 2.0.0 keep their own form.
+
+## [Unreleased]
+
+## [2.0.0] - 2027-01-02
+
+### Added
+
+- A new look: a field journal by day and by night, where Pyro, a pyroraptor, leaves its tracks at a lake.
+- Four kinds of posts: articles, notes, links, and things learned today.
+- A feed for each kind and each topic, beside the one for everything, and a page that explains them.
+- A line below each summary that says who wrote a post, and how many words it has.
+- Buttons to share a post and to copy its link, its code, or a feed.
+- What was written on other platforms, as links in one place.
+- Pictures in the colors of dawn. Each leads to its original.
+- A bar of glass once the page moves below it, and a way back to the top.
+- The blog can be installed, and every post can be read offline after one visit.
+
+### Changed
+
+- The archive finds posts by words and by kind, in place of a search of its own.
+- Categories are topics now, and tags are words that the archive finds. The old addresses lead there.
+- About Airscript is on www.airscript.it now.
+- The blog is built with Astro in place of Hugo.
+
+### Removed
+
+- Messages in the browser, and the company that sent them. Nothing comes from another origin any more.
+- The Docker image.
 
 # 1.12.0
 
@@ -146,3 +175,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * @Airscripts made their first contribution in https://github.com/Airscripts/blog/pull/1
 
 **Full Changelog**: https://github.com/Airscripts/blog/commits/1.0.0
+
+[Unreleased]: https://github.com/airscripts/blog/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/airscripts/blog/compare/1.12.0...v2.0.0

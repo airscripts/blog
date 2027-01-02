@@ -1,0 +1,56 @@
+/* One row of the same height for each feed. */
+.feeds {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.feeds li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem;
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 8.25rem;
+  padding: 1rem 1.5rem 1rem 1.25rem;
+  border: var(--pixel) solid var(--line);
+  background: var(--panel);
+}
+
+.feeds h2 {
+  align-self: end;
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.feeds a {
+  grid-row: 2;
+  align-self: start;
+  /* Large enough for a finger. */
+  padding-block: 0.75rem;
+  margin-bottom: -0.75rem;
+  overflow: hidden;
+  color: var(--quiet);
+  font: 0.875rem/1.7 var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feeds .button {
+  grid-area: 1 / 2 / 3 / 3;
+  justify-content: center;
+}
+
+/* With very large text the button goes below. */
+@media (max-width: 17em) {
+  .feeds li {
+    grid-template-columns: 1fr;
+    min-height: 12.25rem;
+  }
+
+  .feeds .button {
+    grid-area: 3 / 1;
+    margin-top: 1rem;
+  }
+}

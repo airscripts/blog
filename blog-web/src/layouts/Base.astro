@@ -1,0 +1,128 @@
+---
+import "../styles/motion.css";
+import "../styles/totop.css";
+import "../styles/global.css";
+
+import { Font } from "astro:assets";
+
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { type Feed, FEEDS, titleOf } from "../data/feeds";
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Error pages stay out of search results. */
+  hidden?: boolean;
+  /** The picture beside a shared link, and what one sees in it. */
+  picture?: string;
+  seen?: string;
+  /** When it was written, for a post. */
+  date?: Date;
+  /** A feed that belongs to this page only. */
+  feed?: Feed;
+  /** What the page is about, in the words of schema.org. */
+  facts?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = site.description,
+  hidden = false,
+  picture = "/images/share/home.png",
+  seen = "Notes From The Field. Pyro, a pink pyroraptor, leaves its tracks at a lake.",
+  date,
+  feed,
+  facts,
+} = Astro.props;
+
+const name = title ? `${site.title} | ${title}` : `${site.title}: ${site.headline}`;
+const feeds = feed ? [...FEEDS, feed] : FEEDS;
+const address = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(picture, Astro.site).href;
+
+// A text that ends the script would let the rest of it out.
+const factsText = JSON.stringify({ "@context": "https://schema.org", ...facts }).replaceAll(
+  "<",
+  "\\u003c",
+);
+---
+
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+
+    <title>{name}</title>
+    <meta name="description" content={description} />
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={address} />}
+
+    <meta property="og:type" content={date ? "article" : "website"} />
+    {date && <meta property="article:published_time" content={date.toISOString()} />}
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:title" content={name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={address} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={seen} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@airscript" />
+
+    {facts && <script is:inline type="application/ld+json" set:html={factsText} />}
+
+    <meta name="theme-color" content="#120726" />
+    {/* Feed readers find the feeds by themselves. */}
+    {feeds.map((feed) => (
+      <link rel="alternate" type="application/rss+xml" title={titleOf(feed)} href={feed.path} />
+    ))}
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/images/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="manifest" href="/images/site.webmanifest" />
+
+    <Font cssVariable="--font-pixel" preload />
+    <Font cssVariable="--font-text" preload />
+    <Font cssVariable="--font-mono" />
+
+    {/* Before the first paint, so a page that was left at night never flashes white. */}
+    <script is:inline src="/theme.js"></script>
+  </head>
+
+  <body>
+    <a class="skip" href="#_main">
+      Skip To Content
+    </a>
+    <SiteHeader />
+
+    {/* No heading gets a name that starts like these, so a title in a text may be anything. */}
+    <main id="_main">
+      <slot />
+    </main>
+
+    <SiteFooter />
+
+    {/* Read after the name of each link that leaves the site. */}
+    <p id="_away" hidden>
+      Opens in a new tab
+    </p>
+  </body>
+</html>
+
+<script>
+  import { startOffline } from "../scripts/offline";
+  import { startReveal } from "../scripts/reveal";
+  import { startScroll } from "../scripts/scroll";
+
+  startReveal();
+  startScroll();
+  startOffline();
+</script>

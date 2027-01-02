@@ -1,0 +1,62 @@
+name: Build
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: "The commit to work on instead of the one that started the run"
+        required: false
+        type: string
+        default: ""
+      fresh:
+        description: "Take the newest texts of main, and what is new on other platforms"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: blog-web
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Set Up The Project
+        uses: ./.github/actions/setup
+
+      # The texts only. Code that waits for its version stays where it is.
+      - name: Take The Newest Texts
+        if: inputs.fresh
+
+        run: |
+          git fetch --depth=1 origin main
+          git restore --source=FETCH_HEAD -- src/content public/images/posts public/_redirects
+          pnpm elsewhere
+
+      - name: Build
+        run: pnpm build
+
+      - name: Run Integration Tests
+        run: pnpm test:integration
+
+      - name: Upload Site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+
+        with:
+          name: site
+          path: blog-web/dist
+          retention-days: 7

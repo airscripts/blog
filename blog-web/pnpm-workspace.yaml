@@ -1,0 +1,9 @@
+allowBuilds:
+  esbuild: true
+
+# Patched releases of packages that tools here pull in at vulnerable versions.
+overrides:
+  css-select: ^7.0.0
+  css-what: ^8.1.0
+  domutils: ^4.1.0
+  "minimatch@11": ^11.0.25

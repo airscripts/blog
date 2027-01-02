@@ -1,0 +1,56 @@
+/* The way back to the top. Lava rises in it, as far as the page was read. Its size is in pixels, because
+ * a drawing over the page must not cover more of it when the text is larger. */
+.totop {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: var(--pixel) solid #1d1238;
+  background: linear-gradient(to top, #ff85b7 calc(var(--read, 0) * 100%), #ffd447 0);
+  box-shadow: 4px 4px 0 #ff5c9f;
+  color: #1d1238;
+}
+
+.totop svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+/* Without scripts it is always there. */
+:root[data-theme] .totop {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 1rem;
+  transition:
+    opacity 0.25s,
+    translate 0.25s,
+    visibility 0.25s;
+}
+
+:root[data-theme][data-far] .totop {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+}
+
+.totop:hover svg {
+  translate: 0 -3px;
+}
+
+/* The last line of a narrow page leaves it room. */
+@media (max-width: 56.24em) {
+  .footer {
+    padding-bottom: 80px;
+  }
+}
+
+@media print {
+  .totop {
+    display: none;
+  }
+}

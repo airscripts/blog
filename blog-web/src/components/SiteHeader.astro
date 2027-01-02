@@ -1,0 +1,30 @@
+---
+import ThemeSwitch from "./ThemeSwitch.astro";
+---
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Airscript Blog">
+      ~/airscript/blog
+    </a>
+
+    {/* How far one has read. Where the bar has room, Pyro runs along the line. */}
+    <div class="read" id="_read" aria-hidden="true" hidden>
+      <canvas width="30" height="20"></canvas>
+    </div>
+
+    <nav class="ways" aria-label="Blog">
+      <a href="/archives/" aria-current={Astro.url.pathname === "/archives/" ? "page" : undefined}>
+        Archive
+      </a>
+    </nav>
+
+    <ThemeSwitch />
+  </div>
+</header>
+
+<script>
+  import { startTheme } from "../scripts/theme";
+
+  startTheme();
+</script>

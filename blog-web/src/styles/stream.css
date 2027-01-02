@@ -1,0 +1,435 @@
+/* The journal: a slim strip of landscape, then one column of equal entries. */
+
+.strip {
+  display: flex;
+  height: clamp(19rem, 52vh, 30rem);
+}
+
+/* On a narrow screen the greeting takes more lines, and Pyro needs the room below them. */
+@media (max-width: 40em) {
+  .strip {
+    height: 24rem;
+  }
+}
+
+.strip .hero {
+  padding-bottom: 0;
+}
+
+.strip .words {
+  padding-top: clamp(1.25rem, 4vh, 2.5rem);
+}
+
+.strip .words > * {
+  max-width: 44rem;
+  margin-inline: 0;
+}
+
+.strip h1 {
+  font-size: clamp(min(3rem, 14vw), 8vw, 5rem);
+}
+
+.strip header p {
+  margin-top: 0.625rem;
+  line-height: 1.4;
+}
+
+.lost h1 {
+  font-size: clamp(min(3rem, 14vw), 9vw, 5.5rem);
+}
+
+.actions {
+  margin-top: 1.25rem;
+}
+
+.stream {
+  width: 100%;
+  max-width: 62rem;
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.stream section + section {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.stream h2 {
+  margin-bottom: 1rem;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.stream h3,
+.stream .archive h3 {
+  line-height: 1;
+}
+
+.stream :is(.lead, .entry) {
+  position: relative;
+}
+
+/* The whole entry leads to the post. */
+.stream :is(h2, h3) a {
+  text-decoration: none;
+}
+
+.stream :is(.lead, .entry) a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.stream :is(.lead, .entry) img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: var(--pixel) solid var(--line);
+  image-rendering: pixelated;
+}
+
+.summary {
+  color: var(--quiet);
+}
+
+:where(main) .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  font: 0.875rem/1.7 var(--font-mono);
+}
+
+.stream .facts,
+.post header .facts {
+  color: var(--quiet);
+}
+
+.facts .topic {
+  color: var(--mark);
+  font-weight: 700;
+}
+
+/* Short posts have no cover, so the sign of their kind stands there. */
+:is(.lead, .entry) .sign {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: var(--pixel) solid var(--line);
+  background: linear-gradient(#ff85b7 0 34%, #ff9a5c 0 67%, #ffd447 0);
+}
+
+.sign canvas {
+  width: 48px;
+  max-width: 50%;
+  height: auto;
+}
+
+.lead .sign canvas {
+  width: 96px;
+}
+
+/* The newest post. */
+.lead {
+  display: grid;
+  gap: 1.25rem 2rem;
+}
+
+.lead h3 {
+  font-size: clamp(min(2.25rem, 11vw), 6vw, 3.25rem);
+  line-height: 0.95;
+}
+
+.lead .summary {
+  margin-block: 0.75rem;
+}
+
+@media (min-width: 50em) {
+  .lead {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+  }
+}
+
+/* One row for each older post. */
+.entry {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0 1rem;
+  align-items: center;
+  min-height: 9rem;
+  padding-block: 1rem;
+  border-top: var(--pixel) solid var(--soft);
+}
+
+.entry :is(h2, h3) {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.625rem;
+  line-height: 1;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.entry :is(.summary, .time) {
+  display: none;
+}
+
+.entry .facts {
+  margin-top: 0.5rem;
+}
+
+/* On the narrowest phones the facts still need one line. */
+@media (max-width: 23em) {
+  .entry {
+    grid-template-columns: 5rem 1fr;
+    gap: 0 0.75rem;
+  }
+
+  .entry .facts {
+    column-gap: 0.5rem;
+  }
+}
+
+/* With very large text a picture would leave no room for words. */
+@media (max-width: 15em) {
+  .entry {
+    grid-template-columns: 1fr;
+    min-height: 11.75rem;
+  }
+
+  .entry > :is(img, .sign) {
+    display: none;
+  }
+}
+
+@media (min-width: 40em) {
+  .entry {
+    grid-template-columns: 12rem 1fr;
+    gap: 0 1.5rem;
+    min-height: 10rem;
+  }
+
+  .entry :is(h2, h3) {
+    font-size: 2rem;
+  }
+
+  .entry .time {
+    display: inline;
+  }
+
+  .entry .summary {
+    display: -webkit-box;
+    margin-top: 0.25rem;
+    overflow: hidden;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+}
+
+.stream :is(.lead, .entry):hover :is(h2, h3) a {
+  text-decoration: underline;
+  text-decoration-color: var(--hot);
+  text-decoration-thickness: var(--pixel);
+  text-underline-offset: 0.15em;
+}
+
+.stream :is(.lead, .entry):hover img {
+  border-color: var(--hot);
+}
+
+/* What stands on another platform is smaller: one line, and an arrow. */
+.outpost {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 1rem;
+  align-items: center;
+  align-content: center;
+  min-height: 5.75rem;
+  padding-block: 0.625rem;
+  border-top: var(--pixel) solid var(--soft);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.outpost .name {
+  grid-column: 1;
+}
+
+.outpost :is(.where, time) {
+  color: var(--quiet);
+  font: 0.875rem/1.5 var(--font-mono);
+}
+
+.outpost .where {
+  display: none;
+}
+
+/* A longer name takes one more line here. */
+@media (max-width: 23em) {
+  .outpost {
+    min-height: 7.25rem;
+  }
+}
+
+@media (max-width: 15em) {
+  .outpost {
+    min-height: 11.75rem;
+  }
+}
+
+.outpost svg {
+  grid-area: 1 / 2 / 3 / 3;
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: var(--mark);
+  shape-rendering: crispEdges;
+}
+
+.outpost:hover .name {
+  text-decoration: underline;
+  text-decoration-color: var(--hot);
+  text-decoration-thickness: var(--pixel);
+}
+
+@media (min-width: 40em) {
+  .outpost {
+    grid-template-columns: 1fr 5rem 7.5rem 0.875rem;
+    min-height: 4.5rem;
+  }
+
+  .outpost .where {
+    display: block;
+  }
+
+  .outpost svg {
+    grid-area: auto;
+  }
+}
+
+.more {
+  margin-top: 2.5rem;
+}
+
+/* The archive. */
+.archive h1 {
+  font-size: clamp(min(3rem, 14vw), 9vw, 4.5rem);
+  line-height: 0.9;
+}
+
+.archive > header + section {
+  margin-top: 2rem;
+}
+
+.archive > header p {
+  margin-top: 0.5rem;
+  color: var(--quiet);
+}
+
+.find {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.75rem 2.5rem;
+}
+
+.find [type="search"] {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: var(--pixel) solid var(--line);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--text);
+  font: 1rem/1.2 var(--font-text);
+  appearance: none;
+}
+
+.find ::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+/* Nothing can be found without scripts. It is not shown by one, because that would move the page. */
+@media (scripting: none) {
+  .find {
+    display: none;
+  }
+}
+
+.find fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(8.25rem, 100%), 1fr));
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chip {
+  position: relative;
+  cursor: var(--pointer);
+}
+
+.chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+
+.chip span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control);
+  text-align: center;
+  border: var(--pixel) solid var(--line);
+  font: 0.875rem/1 var(--font-mono);
+}
+
+.chip input:checked + span {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.chip input:focus-visible + span {
+  outline: var(--pixel) solid var(--hot);
+  outline-offset: var(--pixel);
+}
+
+@media (forced-colors: active) {
+  .chip input:checked + span {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+.flairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+  font: 0.875rem/1.7 var(--font-mono);
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.more .button {
+  justify-content: center;
+  min-width: min(14rem, 100%);
+}
+
+@media (max-width: 39.99em) {
+  .more .button {
+    flex: 1;
+  }
+}

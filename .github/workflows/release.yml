@@ -1,0 +1,149 @@
+name: Release
+run-name: >-
+  ${{ github.ref_type == 'tag' && format('release: {0}', github.ref_name)
+  || inputs.version && format('release: {0} again', inputs.version)
+  || 'release: refresh the texts' }}
+
+# Code goes online with a version only. A text goes online as soon as it is on main, with the code of
+# the latest release on GitHub. That one has passed every step below.
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+    branches: [main]
+    # Has no effect on tags.
+    paths:
+      - "blog-web/src/content/**"
+      - "blog-web/public/images/posts/**"
+      - "blog-web/public/_redirects"
+
+  # Once a day, so that new posts on other platforms show up by themselves.
+  schedule:
+    - cron: "41 5 * * *"
+
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "A version to put online again, such as v2.0.0. Leave it empty to refresh the texts."
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+# One after the other. Only the newest one waits, and what runs is never stopped.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    outputs:
+      name: ${{ steps.find.outputs.name }}
+      commit: ${{ steps.find.outputs.commit }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Find The Version
+        id: find
+
+        run: |
+          latest=$(gh release list --json tagName,isLatest --jq '.[] | select(.isLatest).tagName')
+          bash .github/scripts/version.sh "$latest" "$WANTED" >> "$GITHUB_OUTPUT"
+
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANTED: ${{ github.ref_type == 'tag' && github.ref_name || inputs.version }}
+
+      # Before anything goes online, so that no version is released without them.
+      - name: Find The Notes
+        if: steps.find.outputs.name
+        run: bash .github/scripts/notes.sh "$NAME"
+
+        env:
+          NAME: ${{ steps.find.outputs.name }}
+
+  # Before the first version there is nothing that a text could go online with.
+  check:
+    name: Check
+    needs: version
+    if: needs.version.outputs.commit
+    uses: ./.github/workflows/check.yml
+
+    with:
+      ref: ${{ needs.version.outputs.commit }}
+
+  build:
+    name: Build
+    needs: version
+    if: needs.version.outputs.commit
+    uses: ./.github/workflows/build.yml
+
+    with:
+      ref: ${{ needs.version.outputs.commit }}
+      fresh: true
+
+  test:
+    name: Test
+    needs: [version, build]
+    uses: ./.github/workflows/test.yml
+
+    with:
+      ref: ${{ needs.version.outputs.commit }}
+
+  deploy:
+    name: Deploy
+    needs: [version, check, build, test]
+    uses: ./.github/workflows/deploy.yml
+
+    with:
+      ref: ${{ needs.version.outputs.commit }}
+
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  release:
+    name: GitHub Release
+    needs: [version, deploy]
+    if: github.ref_type == 'tag' || inputs.version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+        with:
+          ref: ${{ needs.version.outputs.commit }}
+          persist-credentials: false
+
+      # A version that is released again is there already, and becomes the latest one.
+      - name: Publish The Notes
+        run: |
+          bash .github/scripts/notes.sh "$NAME" > "$RUNNER_TEMP/notes.md"
+
+          if gh release view "$NAME" > /dev/null 2>&1; then
+            gh release edit "$NAME" --latest --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$NAME" --latest --verify-tag --title "$NAME" \
+              --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+
+        env:
+          NAME: ${{ needs.version.outputs.name }}
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,41 @@
+---
+import "../../../styles/stream.css";
+
+import Entry from "../../../components/Entry.astro";
+import { allPosts } from "../../../data/library";
+import { topicName, topicPaths } from "../../../data/topics";
+import Base from "../../../layouts/Base.astro";
+
+export const getStaticPaths = async () => topicPaths(await allPosts());
+
+const { topic, posts } = Astro.props;
+const name = topicName(topic);
+---
+
+<Base
+  title={name}
+  description={`Everything in the journal of Airscript about ${name}.`}
+  feed={{ name, path: `${Astro.url.pathname}index.xml` }}
+>
+  <div class="wrap stream archive">
+    <header>
+      <h1>{name}</h1>
+      <p>Everything about one topic, the newest first.</p>
+    </header>
+
+    <section>
+      {posts.map((post) => (
+        <Entry post={post} level="h2" />
+      ))}
+    </section>
+
+    <p class="more">
+      <a class="button" href="/archives/">
+        Open The Archive
+      </a>
+      <a class="button" href="index.xml">
+        Topic As RSS
+      </a>
+    </p>
+  </div>
+</Base>

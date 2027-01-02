@@ -1,0 +1,509 @@
+/* Roles, not values: the night only changes what these names mean. */
+:root {
+  color-scheme: light;
+
+  --ink: #1d1238;
+  --deepest: #120726;
+  --pink: #ff85b7;
+  --hot: #ff5c9f;
+  --yellow: #ffd447;
+
+  --paper: #ffffff;
+  --text: var(--ink);
+  --panel: #ffffff;
+  --line: var(--ink);
+  --first: var(--pink);
+  --on: var(--ink);
+  --quiet: #5d4a80;
+  --soft: #fff1f6;
+  --mark: #b3135c;
+
+  --bar: 3.75rem;
+  --control: 2.75rem;
+  --pixel: 3px;
+  --turn: 0.35s;
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+
+  --paper: var(--ink);
+  --text: #ffffff;
+  --panel: var(--deepest);
+  --line: var(--pink);
+  --first: #341576;
+  --on: #ffffff;
+  --quiet: #c9b8e8;
+  --soft: #2a1a50;
+  --mark: var(--pink);
+}
+
+/* Without scripts nobody sets the theme, so the system decides. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --paper: var(--ink);
+    --text: #ffffff;
+    --panel: var(--deepest);
+    --line: var(--pink);
+    --first: #341576;
+    --on: #ffffff;
+    --quiet: #c9b8e8;
+    --soft: #2a1a50;
+    --mark: var(--pink);
+  }
+}
+
+/* Pages change behind a curtain of falling pixels: the old one drops away, and then the new one
+ * comes. The mask holds 13 frames one below the other, drawn by scripts/curtain.ts, and repeats from
+ * side to side. It is part of the page, because a mask that still loads would flash. */
+:root {
+  --curtain: url("../assets/curtain.png?inline");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition {
+    background: linear-gradient(#ff5c9f 0 30%, #ff85b7 0 55%, #ffd447 0 80%, #1d1238 0);
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mask: var(--curtain) 0 0 / auto 1300%;
+    /* Short, because somebody who reads changes pages often. */
+    animation: curtain 0.2s steps(12) both;
+    image-rendering: pixelated;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    mask:
+      var(--curtain) 0 0 / auto 1300%,
+      linear-gradient(#000000 0 0);
+    mask-composite: exclude;
+  }
+
+  ::view-transition-new(root) {
+    animation-delay: 0.1s;
+  }
+}
+
+@keyframes curtain {
+  from {
+    mask-position:
+      0 0,
+      0 0;
+  }
+
+  to {
+    mask-position:
+      0 100%,
+      0 0;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--bar) + 0.75rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* No narrower than the width at which everything still fits. In pixels, because with larger text a floor
+ * in rem would be wider than a phone. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-width: 320px;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 1.125rem/1.55 var(--font-text);
+  overflow-x: clip;
+  transition: background var(--turn);
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+.logo {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+:focus-visible {
+  outline: var(--pixel) solid var(--hot);
+  outline-offset: var(--pixel);
+}
+
+/* Pink is too close to these grounds by day. */
+.hero :focus-visible {
+  outline-color: var(--on);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding-inline: clamp(min(1.125rem, 5.625vw), 5vw, 3rem);
+}
+
+.hide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.skip {
+  position: fixed;
+  top: -6rem;
+  left: 0.75rem;
+  z-index: 60;
+  padding: 0.75rem 1.125rem;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+@media print {
+  .skip {
+    display: none;
+  }
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+/* The landscape takes what the bar and the footer leave. */
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* The bar. */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--deepest);
+  color: #ffffff;
+  font: 0.9375rem/1.55 var(--font-mono);
+}
+
+/* Glass once the page moves below it. */
+@media not (prefers-reduced-transparency: reduce) {
+  :root[data-moved] .bar {
+    background: color-mix(in srgb, var(--deepest) 80%, transparent);
+    backdrop-filter: blur(14px) saturate(1.6);
+  }
+}
+
+/* A line that runs along the top while a page arrives, in steps as everything here. */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #ff5c9f 0 34%, #ff9a5c 0 67%, #ffd447 0);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar::before {
+    animation: load 1.1s steps(24) forwards;
+  }
+}
+
+@keyframes load {
+  55% {
+    transform: scaleX(0.82);
+  }
+
+  85% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  to {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.bar .wrap {
+  position: relative;
+  display: flex;
+  /* With very large text it takes a second row. */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 min(1.625rem, 3.2vw);
+  min-height: var(--bar);
+}
+
+.bar a {
+  line-height: var(--control);
+  text-decoration: none;
+}
+
+.bar .logo {
+  flex: none;
+  color: var(--yellow);
+  font-size: min(1.75rem, 7.25vw);
+}
+
+/* The ways through the blog stand beside the switch of the light. */
+.bar .ways {
+  margin-left: auto;
+}
+
+.bar .ways a {
+  display: inline-block;
+  min-width: var(--control);
+  text-align: center;
+}
+
+.bar .ways a:hover {
+  color: var(--yellow);
+}
+
+.bar .ways a[aria-current] {
+  box-shadow: inset 0 -4px 0 var(--hot);
+}
+
+/* How far one has read, in the colors of dawn. */
+.read {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  pointer-events: none;
+}
+
+.read::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #ff5c9f 0 34%, #ff9a5c 0 67%, #ffd447 0);
+  transform: scaleX(var(--part, 0));
+  transform-origin: left;
+}
+
+.read canvas {
+  display: none;
+}
+
+/* Between the name and the ways Pyro has a track of its own. */
+@media (min-width: 50em) {
+  .read {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    align-self: flex-end;
+    margin-inline: 1.5rem;
+  }
+
+  .read canvas {
+    position: absolute;
+    bottom: 4px;
+    left: calc(var(--part, 0) * (100% - 60px));
+    display: block;
+    width: 60px;
+    height: 40px;
+  }
+}
+
+.logo::after {
+  content: "_";
+  animation: blink 1.1s steps(1) infinite;
+}
+
+.theme {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: min(var(--control), 14vw);
+  gap: 0.5rem;
+  min-height: var(--control);
+  padding: 0 min(0.25rem, 1vw);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 0.875rem/1 var(--font-mono);
+}
+
+.theme:hover {
+  color: var(--yellow);
+}
+
+.theme svg {
+  width: min(1.375rem, 7vw);
+  height: min(1.375rem, 7vw);
+  fill: #fff3dc;
+  shape-rendering: crispEdges;
+}
+
+.theme svg[data-brings="day"] {
+  fill: var(--yellow);
+}
+
+@media (forced-colors: active) {
+  .theme svg[data-brings] {
+    fill: currentcolor;
+  }
+}
+
+:root[data-theme="day"] .theme [data-brings="day"],
+:root[data-theme="night"] .theme [data-brings="night"] {
+  display: none;
+}
+
+/* As wide as the longer word, so the bar never moves. */
+.theme span {
+  min-width: 5ch;
+  text-align: left;
+}
+
+:root[data-theme="day"] .theme span::after {
+  content: "Night";
+}
+
+:root[data-theme="night"] .theme span::after {
+  content: "Day";
+}
+
+/* The picture is enough where the bar has no room for the word. */
+@media (max-width: 30em) {
+  .theme span {
+    display: none;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 1.125rem;
+  border: var(--pixel) solid var(--ink);
+  background: var(--ink);
+  box-shadow: 5px 5px 0 var(--hot);
+  color: #ffffff;
+  font: 700 1rem/1.2 var(--font-mono);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition:
+    transform 0.12s steps(2),
+    box-shadow 0.12s steps(2);
+}
+
+.button:hover {
+  box-shadow: 0 0 0 var(--hot);
+  transform: translate(5px, 5px);
+}
+
+:root[data-theme="night"] .button {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* A touch presses things down, in place of the colored box that browsers lay over them. */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: none) {
+  :where(a, button, summary, label, .entry, .lead):active {
+    translate: 0 2px;
+  }
+
+  :root[data-theme][data-far] .totop:active {
+    translate: 0 2px;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* A mouse has the colors of dawn. Fields keep the cursor of the system, which shows where one writes. */
+:root {
+  --pointer: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --pointer: url("/cursors/hand.svg") 5 1, pointer;
+
+    cursor:
+      url("/cursors/arrow.svg") 1 1,
+      default;
+  }
+}
+
+:where(a, button, summary, label, select) {
+  cursor: var(--pointer);
+}

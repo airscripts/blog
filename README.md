@@ -1,86 +1,61 @@
 # Blog
-This repository contains source code and content of my blog hosted on [blog.airscript.it](https://blog.airscript.it).
 
-## Contents
-- [Installation](#installation)
-- [Usage](#usage)
-- [Resources](#resources)
-- [Contributing](#contributing)
-- [Support](#support)
-- [License](#license)
+[![Checks](https://img.shields.io/github/actions/workflow/status/airscripts/blog/main.yml?branch=main&label=Checks&color=5b2e91)](https://github.com/airscripts/blog/actions/workflows/main.yml?query=branch%3Amain)
+[![Live](https://img.shields.io/badge/Live-blog.airscript.it-ff5c9f)](https://blog.airscript.it)
+[![Astro](https://img.shields.io/badge/Built%20With-Astro-ff9a5c)](https://astro.build)
+[![License: MIT](https://img.shields.io/badge/License-MIT-ffcb4f)](LICENSE)
 
-## Installation
-In order to contribute to this project, you need an up and running development environment.  
-Follow the steps below in order to have one fully functional.  
-Please note that only one path between *Classic* and *Dev Container* has to be followed.
+[![Blog: notes from the field](blog-assets/brand/png/blog-cover.png)](https://blog.airscript.it)
 
-### Classic  
-Make sure to have these dependencies installed on your machine:
-- [Bash](https://www.gnu.org/software/bash/)
-- [Make](https://www.gnu.org/software/make/)
-- [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-- [Docker](https://docs.docker.com/get-docker/)
-- [Docker Compose](https://docs.docker.com/compose/install/)
+The field journal of Airscript: open source, life, and what building software teaches. Pyro, a pyroraptor,
+leaves its tracks beside mine.
 
-Then, clone this repository:
+- **Four kinds of posts:** articles, notes, links, and things learned today
+- **[The archive](https://blog.airscript.it/archives/):** everything in one place, with what I wrote on other
+  platforms
+- **[Feeds](https://blog.airscript.it/subscribe/):** one for everything, and one for each kind and topic
+- **Honest:** each post says who wrote it, a person, a person with AI, or AI
+
+No cookies, no tracking, and nothing loaded from anywhere else. It works offline, too.
+
+## Run It
+
+You need Node.js 24 and pnpm.
+
 ```bash
-git clone https://github.com/Airscripts/blog.git
+git clone https://github.com/airscripts/blog.git
+cd blog/blog-web
+pnpm install
+pnpm dev
 ```
 
-### Dev Container  
-Make sure to have these dependencies installed on your machine:
-- [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-- [Bash](https://www.gnu.org/software/bash/)
-- [Docker](https://docs.docker.com/get-docker/)
-- [Visual Studio Code](https://code.visualstudio.com/Download)
-- [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+`pnpm write note "A Title" foss` starts a new post, and `make precommit` in the root runs every check.
 
-Then, clone this repository:  
-```bash
-git clone https://github.com/Airscripts/blog.git
-```
+## Find Your Way
 
-## Usage
-To use this project, you have also two different possibilities:
+| Place | Holds |
+| --- | --- |
+| [`blog-web/`](blog-web/README.md) | The posts and the pages, with their tests and their tools |
+| [`blog-assets/`](blog-assets/README.md) | The logo and the cover |
+| [`blog-handbook/`](blog-handbook/README.md) | How to write, and how it is built, changed, and put online |
+| [`PRODUCT.md`](PRODUCT.md) | What it stands for |
+| [`DESIGN.md`](DESIGN.md) | How it looks, and why |
+| [`COPYWRITING.md`](COPYWRITING.md) | How it speaks |
 
-### Classic
-Run the following commands in the repository's root folder:
-```bash
-make all
-```
+Its siblings are [my site](https://github.com/airscripts/site) and [my links](https://github.com/airscripts/links).
 
-Everything should be set up and running on port 25001.
+## Contribute
 
-### Dev Container
-Open it in Visual Studio Code and then confirm the will to open it into a devcontainer.  
-To make it work here, be sure to have installed *Dev Containers* extension.
-
-Run the following commands in the repository's root folder:
-```bash
-make all
-```
-
-Everything should be set up and running on port 25001.
-
-## Resources
-- [PageSpeed Insights Report](https://pagespeed.web.dev/report?url=https%3A%2F%2Fblog.airscript.it%2F)  
-- [Mozilla Observatory](https://observatory.mozilla.org/analyze/blog.airscript.it)  
-- [Security Headers](https://securityheaders.com/?q=blog.airscript.it&hide=on&followRedirects=on)
-
-## Contributing
-Contributions and suggestions about how to improve the blog are welcome!
+Ideas and bugs are welcome as [issues](https://github.com/airscripts/blog/issues). The
+[contribution guidelines](CONTRIBUTING.md) say how.
 
 ## Support
-If you want to support my work you can do it by following me, leaving a star, sharing my projects or also donating at the links below.  
-Choose what you find more suitable for you:  
 
-<a href="https://sponsor.airscript.it" target="blank">
-  <img src="https://raw.githubusercontent.com/airscripts/assets/main/images/github-sponsors.svg" alt="GitHub Sponsors" width="30px" />
-</a>&nbsp;
-<a href="https://kofi.airscript.it" target="blank">
-  <img src="https://raw.githubusercontent.com/airscripts/assets/main/images/kofi.svg" alt="Kofi" width="30px" />
-</a>
+If you like my work, leave a star, share it, or give something back on
+[GitHub Sponsors](https://github.com/sponsors/airscripts) or [Ko-fi](https://ko-fi.com/airscript).
 
 ## License
-This repository has dual-licensing.  
-This means that for its source code [MIT License](https://github.com/airscripts/blog/blob/main/LICENSE_MIT) applies and for blog posts [Creative Commons Attribution 4.0 International](https://github.com/airscripts/blog/blob/main/LICENSE_CC_BY_4.0) is applied.
+
+The code is under the [MIT license](LICENSE). The texts of the posts are under
+[Creative Commons Attribution 4.0](LICENSE_CC_BY_4.0): share them, and say who wrote them. The name, the logo,
+and the portrait are not part of either, and a picture in a post may belong to somebody else.

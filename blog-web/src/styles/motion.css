@@ -1,0 +1,113 @@
+/* How things move. Nothing moves in the text itself, and nothing at all for people who asked for that. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .below {
+    opacity: 0;
+  }
+
+  .below:focus-within {
+    opacity: 1;
+  }
+
+  .coming,
+  .post > header > * {
+    animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+    animation-delay: calc(var(--step, 0) * 70ms);
+  }
+
+  .post > header > :nth-child(2) {
+    --step: 1;
+  }
+
+  .post > header > :nth-child(3) {
+    --step: 2;
+  }
+
+  /* A picture is painted row by row. */
+  .cover img,
+  .lead > img,
+  .coming > img {
+    animation: paint 0.7s steps(14) 0.15s backwards;
+  }
+
+  /* The sign of a flair moves once: a feather writes, and a chip thinks. */
+  .flair .glyph {
+    animation: write 0.9s steps(6) 0.5s;
+  }
+
+  .flair[data-origin="machine"] .glyph {
+    animation: blink 0.3s steps(1) 0.5s 3;
+  }
+
+  .shares :is(a, button),
+  .next a,
+  .stream :is(.lead, .entry) > :is(img, .sign),
+  .parts a {
+    transition:
+      translate 0.16s steps(3),
+      box-shadow 0.16s steps(3),
+      border-color 0.2s,
+      padding 0.16s steps(3);
+  }
+
+  .shares [data-copied] .glyph {
+    animation: jump 0.4s steps(5);
+  }
+
+  .shares [data-copied]::after {
+    animation: rise 0.2s steps(4);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
+
+  @keyframes paint {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes write {
+    25%,
+    75% {
+      rotate: -14deg;
+      translate: -2px 1px;
+    }
+
+    50% {
+      rotate: 8deg;
+      translate: 2px 0;
+    }
+  }
+
+  @keyframes jump {
+    50% {
+      translate: 0 -5px;
+    }
+  }
+}
+
+/* Things rise towards the pointer, and a press puts them down. */
+@media (hover: hover) {
+  :is(.shares :is(a, button), .next a):hover,
+  .stream :is(.lead, .entry):hover > :is(img, .sign) {
+    translate: -3px -3px;
+    box-shadow: 4px 4px 0 var(--hot);
+  }
+
+  .parts a:hover {
+    padding-left: 1.125rem;
+  }
+}
+
+:is(.shares :is(a, button), .next a):active {
+  translate: 0 2px;
+  box-shadow: none;
+}

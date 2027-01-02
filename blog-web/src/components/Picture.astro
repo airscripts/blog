@@ -1,0 +1,36 @@
+---
+/** What stands beside a post in a list: its cover, or the sign of its kind. */
+import { coverOf } from "../data/covers";
+import { KIND_SIGNS } from "../data/kinds";
+import type { Post } from "../data/posts";
+import { SMALL } from "../pictures/sizes";
+
+interface Props {
+  post: Post;
+  /** The first one of a page is there at once. */
+  first?: boolean;
+}
+
+const { post, first = false } = Astro.props;
+const cover = coverOf(post);
+---
+
+{cover ? (
+  <img
+    src={cover.small}
+    width={SMALL.width}
+    height={SMALL.height}
+    alt=""
+    loading={first ? "eager" : "lazy"}
+  />
+) : (
+  <div class="sign">
+    <canvas data-sign={KIND_SIGNS[post.data.kind]} width="48" height="48" aria-hidden="true" />
+  </div>
+)}
+
+<script>
+  import { startSigns } from "../scripts/signs";
+
+  startSigns();
+</script>

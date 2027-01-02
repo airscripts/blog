@@ -1,0 +1,46 @@
+---
+import "../styles/stream.css";
+import "../styles/subscribe.css";
+
+import { FEEDS } from "../data/feeds";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Subscribe"
+  description="Follow the blog with any feed reader. No email, no account."
+  picture="/images/share/subscribe.png"
+>
+  <div class="wrap stream archive">
+    <header>
+      <h1>Subscribe</h1>
+      <p>
+        Copy an address into a feed reader, and new posts arrive there by themselves. No email, no
+        account.
+      </p>
+    </header>
+
+    <ul class="feeds">
+      {FEEDS.map(({ name, path }) => (
+        <li>
+          <h2>{name}</h2>
+          <a href={path}>{path}</a>
+          <button
+            class="button"
+            type="button"
+            data-copy={new URL(path, Astro.site).href}
+            aria-label={`Copy The Address Of ${name}`}
+          >
+            <span>Copy</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<script>
+  import { startCopying } from "../scripts/copy";
+
+  startCopying();
+</script>

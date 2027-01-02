@@ -3,7 +3,8 @@
 ## Supported Versions
 | Version | Supported          |
 | ------- | ------------------ |
-| 1.x.x   | :white_check_mark: |
+| 2.x     | :white_check_mark: |
 
 ## Reporting a Vulnerability
-To report a vulnerability, open an [issue](https://github.com/Airscripts/blog/issues/new/choose).
+Please do not open a public issue for it. Write in private, in one of the ways on the
+[contact page](https://links.airscript.it/contact/).

@@ -1,0 +1,54 @@
+{
+  "name": "blog-web",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.15.1",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=11.15.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "eslint . && astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run src offline/",
+    "test:integration": "vitest run tests",
+    "test:e2e": "playwright test",
+    "verify": "pnpm format:check && pnpm lint && pnpm test && pnpm build && pnpm test:integration && pnpm test:e2e",
+    "write": "node scripts/write.ts",
+    "elsewhere": "node scripts/elsewhere.ts",
+    "curtain": "node scripts/curtain.ts",
+    "icons": "node scripts/icons.ts",
+    "screens": "node scripts/screens.ts",
+    "share": "node scripts/share.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/markdown-satteri": "0.5.1",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.2",
+    "@fontsource/jersey-10": "^5.2.8",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "satteri": "0.11.7",
+    "sharp": "0.35.6",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
