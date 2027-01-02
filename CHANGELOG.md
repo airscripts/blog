@@ -43,7 +43,7 @@ All notable changes to the blog are documented here using
 * deps: update the dependencies and the devcontainer base image
 * fix: small typo and build fixes
 
-**Full Changelog**: https://github.com/airscripts/blog/compare/1.11.0...1.12.0  
+**Full Changelog**: https://github.com/airscripts/blog/compare/v1.11.0...v1.12.0  
 &nbsp;
 
 # 1.11.0
@@ -51,7 +51,7 @@ All notable changes to the blog are documented here using
 ## What's Changed
 * refactor!: remove italian language
 
-**Full Changelog**: https://github.com/Airscripts/blog/compare/1.10.0...1.11.0  
+**Full Changelog**: https://github.com/Airscripts/blog/compare/v1.10.0...v1.11.0  
 &nbsp;
 
 # 1.10.0
@@ -59,7 +59,7 @@ All notable changes to the blog are documented here using
 ## What's Changed
 * feat: automatic devcontainers.json verify by @Airscripts in https://github.com/Airscripts/blog/pull/44
 
-**Full Changelog**: https://github.com/Airscripts/blog/compare/1.9.0...1.10.0  
+**Full Changelog**: https://github.com/Airscripts/blog/compare/v1.9.0...v1.10.0  
 &nbsp;
 
 # 1.9.0
@@ -68,7 +68,7 @@ All notable changes to the blog are documented here using
 * feat: add dev container setup by @Airscripts
 * feat: add dev container teardown by @Airscripts
 
-**Full Changelog**: https://github.com/Airscripts/blog/compare/1.8.0...1.9.0  
+**Full Changelog**: https://github.com/Airscripts/blog/compare/v1.8.0...v1.9.0  
 &nbsp;
 
 # 1.8.0
@@ -76,7 +76,7 @@ All notable changes to the blog are documented here using
 ## What's Changed
 * feat: add hamburger menu support by @Airscripts
 
-**Full Changelog**: https://github.com/Airscripts/blog/compare/1.7.0...1.8.0  
+**Full Changelog**: https://github.com/Airscripts/blog/compare/v1.7.0...v1.8.0  
 &nbsp;
 
 # 1.7.0
@@ -86,7 +86,7 @@ All notable changes to the blog are documented here using
 * feat: add push notifications support by @Airscripts in https://github.com/Airscripts/blog/pull/37
 * feat: add http security headers by @Airscripts in https://github.com/Airscripts/blog/pull/38
 
-**Full Changelog**: https://github.com/Airscripts/blog/compare/1.6.0...1.7.0  
+**Full Changelog**: https://github.com/Airscripts/blog/compare/v1.6.0...v1.7.0  
 &nbsp;
 
 # 1.6.0
@@ -95,7 +95,7 @@ All notable changes to the blog are documented here using
 * feat(hooks): add pre-commit git hook by @Airscripts in https://github.com/Airscripts/blog/pull/33
 * feat: add pwa support by @Airscripts in https://github.com/Airscripts/blog/pull/34
 
-**Full Changelog**: https://github.com/Airscripts/blog/compare/1.5.0...1.6.0  
+**Full Changelog**: https://github.com/Airscripts/blog/compare/v1.5.0...v1.6.0  
 &nbsp;
 
 # 1.5.0
@@ -114,7 +114,7 @@ All notable changes to the blog are documented here using
 ## New Contributors
 * @spagno made their first contribution in https://github.com/Airscripts/blog/pull/31
 
-**Full Changelog**: https://github.com/Airscripts/blog/compare/1.4.0...1.5.0  
+**Full Changelog**: https://github.com/Airscripts/blog/compare/v1.4.0...v1.5.0  
 &nbsp;
 
 # 1.4.0
@@ -122,7 +122,7 @@ All notable changes to the blog are documented here using
 ## What's Changed
 * fix(docker): fix missing submodules inside docker-compose by @Airscripts in https://github.com/Airscripts/blog/pull/20
 
-**Full Changelog**: https://github.com/Airscripts/blog/compare/1.3.0...1.4.0  
+**Full Changelog**: https://github.com/Airscripts/blog/compare/v1.3.0...v1.4.0  
 &nbsp;
 
 # 1.3.0
@@ -131,7 +131,7 @@ All notable changes to the blog are documented here using
 * fix(content): add missing link to github repository by @Airscripts in https://github.com/Airscripts/blog/pull/17
 * feat: add home page by @Airscripts in https://github.com/Airscripts/blog/pull/18
 
-**Full Changelog**: https://github.com/Airscripts/blog/compare/1.2.1...1.3.0  
+**Full Changelog**: https://github.com/Airscripts/blog/compare/v1.2.1...v1.3.0  
 &nbsp;
 
 # 1.2.1
@@ -139,7 +139,7 @@ All notable changes to the blog are documented here using
 ## What's Changed
 - fix(docker): temporarily remove git submodule from Dockerfile
 
-**Full Changelog**: https://github.com/Airscripts/blog/compare/1.2.0...1.2.1  
+**Full Changelog**: https://github.com/Airscripts/blog/compare/v1.2.0...v1.2.1  
 &nbsp;
 
 # 1.2.0
@@ -147,7 +147,7 @@ All notable changes to the blog are documented here using
 ## What's Changed
 * refactor: change base image for blog.Dockerfile by @Airscripts in https://github.com/Airscripts/blog/pull/12
 
-**Full Changelog**: https://github.com/Airscripts/blog/compare/1.1.0...1.2.0  
+**Full Changelog**: https://github.com/Airscripts/blog/compare/v1.1.0...v1.2.0  
 &nbsp;
 
 # 1.1.0
@@ -158,7 +158,7 @@ All notable changes to the blog are documented here using
 * fix(ci): add missing attach workspace to deploy job by @Airscripts in https://github.com/Airscripts/blog/pull/10
 * feat(docker): add docker support and publish workflow by @Airscripts in https://github.com/Airscripts/blog/pull/11
 
-**Full Changelog**: https://github.com/Airscripts/blog/compare/1.0.0...1.1.0  
+**Full Changelog**: https://github.com/Airscripts/blog/compare/v1.0.0...v1.1.0  
 &nbsp;
 
 # 1.0.0
@@ -177,4 +177,4 @@ All notable changes to the blog are documented here using
 **Full Changelog**: https://github.com/Airscripts/blog/commits/1.0.0
 
 [Unreleased]: https://github.com/airscripts/blog/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/airscripts/blog/compare/1.12.0...v2.0.0
+[2.0.0]: https://github.com/airscripts/blog/compare/v1.12.0...v2.0.0
