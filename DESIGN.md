@@ -35,7 +35,7 @@ Ink `#1d1238`, pink `#ff85b7`, hot pink `#ff5c9f`, and yellow `#ffd447`. Pages u
 
 - **Jersey 10** for titles and names, from 1.5 rem up, because its pixels blur when they are small.
 - **Space Grotesk** for sentences.
-- **Martian Mono** for facts, code, the bar, and buttons.
+- **JetBrains Mono** for facts, code, the bar, and buttons.
 
 The fonts come with the pages, so no other server hears of a visitor.
 
@@ -79,6 +79,7 @@ The fonts come with the pages, so no other server hears of a visitor.
 ## Motion
 
 - Nothing moves in a text. Around it, things rise into place once, when one scrolls to them.
+- **The bar** turns to glass once a page moves below it, unless somebody asked for less transparency.
 - Pyro runs along the top as far as one has read, and lava rises in the way back to the top.
 - What a finger touches goes down two pixels, in place of the colored box that browsers lay over it.
 - The sun and the moon trade places, and the page follows once the light has changed.

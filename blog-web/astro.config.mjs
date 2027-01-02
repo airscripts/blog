@@ -56,7 +56,7 @@ export default defineConfig({
       },
     },
     {
-      name: "Martian Mono",
+      name: "JetBrains Mono",
       cssVariable: "--font-mono",
       provider: fontProviders.local(),
       fallbacks: ["ui-monospace", "monospace"],
@@ -64,7 +64,7 @@ export default defineConfig({
         variants: [
           {
             src: [
-              `${latin}/@fontsource-variable/martian-mono/files/martian-mono-latin-wght-normal.woff2`,
+              `${latin}/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2`,
             ],
             weight: "100 800",
             style: "normal",

@@ -17,6 +17,9 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.8
         version: 3.7.8
+      '@fontsource-variable/jetbrains-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
       astro:
         specifier: ^7.5.3
         version: 7.5.4(@types/node@26.6.12)(@typescript-eslint/types@8.79.0)(yaml@2.9.1)
@@ -33,9 +36,6 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0)
-      '@fontsource-variable/martian-mono':
-        specifier: ^5.2.8
-        version: 5.3.1
       '@fontsource-variable/space-grotesk':
         specifier: ^6.0.2
         version: 6.0.2
@@ -460,8 +460,8 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fontsource-variable/martian-mono@5.3.1':
-    resolution: {integrity: sha512-9SNMM0/LeboU5IAey0nbKeiM6jkdEsC3vFb9SURbWggcotSB26lvtLIPDKS8V5a43epWabJZalZCUVhjvYsaqA==}
+  '@fontsource-variable/jetbrains-mono@5.3.1':
+    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
 
   '@fontsource-variable/space-grotesk@6.0.2':
     resolution: {integrity: sha512-B/2qx6F1pzgXU4BMWgTbX/dM9Na5NVTta/TjmTIKgRxkKZ883tGG2FhjIWxUQzii2hbRK8pWeqRAhk0RDEif6w==}
@@ -2890,7 +2890,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fontsource-variable/martian-mono@5.3.1': {}
+  '@fontsource-variable/jetbrains-mono@5.3.1': {}
 
   '@fontsource-variable/space-grotesk@6.0.2': {}
 

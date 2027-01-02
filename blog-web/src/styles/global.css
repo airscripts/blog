@@ -229,7 +229,15 @@ main {
   z-index: 30;
   background: var(--deepest);
   color: #ffffff;
-  font: 0.875rem/1.55 var(--font-mono);
+  font: 0.9375rem/1.55 var(--font-mono);
+}
+
+/* Glass once the page moves below it. */
+@media not (prefers-reduced-transparency: reduce) {
+  :root[data-moved] .bar {
+    background: color-mix(in srgb, var(--deepest) 80%, transparent);
+    backdrop-filter: blur(14px) saturate(1.6);
+  }
 }
 
 /* A line that runs along the top while a page arrives, in steps as everything here. */
@@ -364,7 +372,7 @@ main {
   border: 0;
   background: none;
   color: inherit;
-  font: 0.8125rem/1 var(--font-mono);
+  font: 0.875rem/1 var(--font-mono);
 }
 
 .theme:hover {
@@ -424,7 +432,7 @@ main {
   background: var(--ink);
   box-shadow: 5px 5px 0 var(--hot);
   color: #ffffff;
-  font: 700 0.9375rem/1.2 var(--font-mono);
+  font: 700 1rem/1.2 var(--font-mono);
   overflow-wrap: anywhere;
   text-decoration: none;
   transition:

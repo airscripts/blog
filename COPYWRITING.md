@@ -36,7 +36,7 @@ Only the author knows, so only the author says it.
 - **A summary** is one sentence. Lists, feeds, and shared links show it.
 - **A topic** is one or two words. Take one that is there before you make a new one.
 - **The words for a picture** say what one sees, for whoever does not see it.
-- Titles of pages are "Airscript | Archive". Titles, buttons, and labels are in Title Case.
+- The title of the home page is "Airscript: Notes From The Field". Others are "Airscript | Archive". Titles, buttons, and labels are in Title Case.
 - No middle dots, long dashes, or emojis in new texts. Everything is in English.
 
 ## The Person

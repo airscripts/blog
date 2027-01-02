@@ -27,7 +27,7 @@ interface Props {
 }
 
 const {
-  title = site.name,
+  title,
   description = site.description,
   hidden = false,
   picture = "/images/share/home.png",
@@ -37,7 +37,7 @@ const {
   facts,
 } = Astro.props;
 
-const name = `${site.title} | ${title}`;
+const name = title ? `${site.title} | ${title}` : `${site.title}: ${site.headline}`;
 const feeds = feed ? [...FEEDS, feed] : FEEDS;
 const address = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL(picture, Astro.site).href;

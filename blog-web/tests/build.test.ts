@@ -204,7 +204,7 @@ test("every page has a title and a text of its own for shared links", () => {
     for (const path of group) {
       const html = read(`${path}index.html`);
 
-      seen.titles.add(html.match(/<title>(Airscript \| [^<]+)<\/title>/)?.[1]);
+      seen.titles.add(html.match(/<title>(Airscript(?: \||:) [^<]+)<\/title>/)?.[1]);
       seen.texts.add(html.match(/<meta name="description" content="([^"]+)"/)?.[1]);
     }
 

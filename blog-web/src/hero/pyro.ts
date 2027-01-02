@@ -29,6 +29,8 @@ export class Pyro {
   private goal = 0;
   private isPlaced = false;
   private way: 1 | -1 = 1;
+  /** How far the legs have turned, which is always ahead, whichever way it walks. */
+  private turned = 0;
   private steps = 0;
   private waits = STANDS;
   private clock = 0;
@@ -72,6 +74,7 @@ export class Pyro {
     this.walk = new Walk(at);
     this.goal = at;
     this.way = 1;
+    this.turned = 0;
     this.steps = 0;
     this.waits = STANDS;
     this.isPlaced = true;
@@ -113,7 +116,10 @@ export class Pyro {
 
     if (this.waits < 0) this.stroll();
 
+    const { phase } = this.walk;
+
     this.walk.to(this.goal, this.clock);
+    this.turned += (this.walk.phase - phase) * this.way;
     this.landscape.tracks.update(step);
     this.leavePrints();
 
@@ -137,7 +143,7 @@ export class Pyro {
 
   /** Each foot that comes down leaves its print. */
   private leavePrints() {
-    const steps = Math.floor(Math.abs(this.walk.phase) / Math.PI);
+    const steps = Math.floor(this.turned / Math.PI);
 
     if (steps === this.steps) return;
 
@@ -173,7 +179,7 @@ export class Pyro {
 
     const pose = {
       stride: isInAir ? 0.5 : stride,
-      phase: isInAir ? 0.9 : Math.abs(this.walk.phase),
+      phase: isInAir ? 0.9 : this.turned,
       look: this.look,
       jaw: this.jaw,
       flap: isInAir ? 0.55 + Math.sin(time * 22) * 0.45 : 0,

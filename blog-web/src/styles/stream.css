@@ -95,7 +95,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
-  font: 0.8125rem/1.7 var(--font-mono);
+  font: 0.875rem/1.7 var(--font-mono);
 }
 
 .stream .facts,
@@ -259,7 +259,7 @@
 
 .outpost :is(.where, time) {
   color: var(--quiet);
-  font: 0.8125rem/1.5 var(--font-mono);
+  font: 0.875rem/1.5 var(--font-mono);
 }
 
 .outpost .where {
@@ -381,7 +381,7 @@
   min-height: var(--control);
   text-align: center;
   border: var(--pixel) solid var(--line);
-  font: 0.8125rem/1 var(--font-mono);
+  font: 0.875rem/1 var(--font-mono);
 }
 
 .chip input:checked + span {
@@ -407,7 +407,7 @@
   flex-wrap: wrap;
   gap: 1rem;
   margin-top: 1rem;
-  font: 0.8125rem/1.7 var(--font-mono);
+  font: 0.875rem/1.7 var(--font-mono);
 }
 
 .more {

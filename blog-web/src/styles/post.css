@@ -32,7 +32,7 @@
   align-items: center;
   gap: 0 clamp(0.5rem, 3vw, 1.25rem);
   color: var(--quiet);
-  font: 0.8125rem/1.7 var(--font-mono);
+  font: 0.875rem/1.7 var(--font-mono);
 }
 
 .post > header .topic {
@@ -56,7 +56,7 @@
   gap: 0.5rem 1rem;
   margin-top: 1.25rem;
   color: var(--quiet);
-  font: 0.8125rem/1.7 var(--font-mono);
+  font: 0.875rem/1.7 var(--font-mono);
 }
 
 .flair {
@@ -127,7 +127,7 @@
   padding: 0.25rem 0.5rem;
   background: var(--ink);
   color: #ffffff;
-  font: 700 0.75rem/1.4 var(--font-mono);
+  font: 700 0.8125rem/1.4 var(--font-mono);
 }
 
 .side .spread {
@@ -151,9 +151,51 @@
 }
 
 .parts summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  list-style: none;
   min-height: var(--control);
-  font: 700 0.875rem/var(--control) var(--font-mono);
+  font: 700 0.9375rem/var(--control) var(--font-mono);
   cursor: var(--pointer);
+}
+
+.parts summary::-webkit-details-marker {
+  display: none;
+}
+
+/* An arrow in pixels, which points down once the list is open. */
+.parts summary::before {
+  forced-color-adjust: none;
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(
+    2px 0,
+    5px 0,
+    5px 2px,
+    7px 2px,
+    7px 4px,
+    9px 4px,
+    9px 8px,
+    7px 8px,
+    7px 10px,
+    5px 10px,
+    5px 12px,
+    2px 12px
+  );
+}
+
+.parts[open] summary::before {
+  rotate: 90deg;
+}
+
+@media (forced-colors: active) {
+  .parts summary::before {
+    color: CanvasText;
+  }
 }
 
 .parts ol {
@@ -242,7 +284,7 @@
   }
 
   .side .spread p {
-    font: 700 0.875rem/var(--control) var(--font-mono);
+    font: 700 0.9375rem/var(--control) var(--font-mono);
   }
 }
 
@@ -379,10 +421,12 @@
   color: var(--quiet);
 }
 
+/* Joined signs, such as two hyphens drawn as one dash, cannot be read as what to type. */
 .prose code {
   padding: 0.1em 0.35em;
   background: var(--soft);
-  font: 0.85em/1.5 var(--font-mono);
+  font: 0.9em/1.5 var(--font-mono);
+  font-variant-ligatures: none;
 }
 
 .prose .code {
@@ -401,7 +445,7 @@
 .prose pre code {
   padding: 0;
   background: none;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.7;
 }
 
@@ -425,7 +469,7 @@
   border: 0;
   background: var(--yellow);
   color: var(--ink);
-  font: 700 0.8125rem/1 var(--font-mono);
+  font: 700 0.875rem/1 var(--font-mono);
 }
 
 .token:is(.property, .keyword, .tag) {
@@ -488,7 +532,7 @@
 
 .next span {
   color: var(--mark);
-  font: 700 0.8125rem/1.5 var(--font-mono);
+  font: 700 0.875rem/1.5 var(--font-mono);
 }
 
 .next b {

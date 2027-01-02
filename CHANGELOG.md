@@ -17,6 +17,7 @@ All notable changes to the blog are documented here using
 - Buttons to share a post and to copy its link, its code, or a feed.
 - What was written on other platforms, as links in one place.
 - Pictures in the colors of dawn. Each leads to its original.
+- A bar of glass once the page moves below it, and a way back to the top.
 - The blog can be installed, and every post can be read offline after one visit.
 
 ### Changed
